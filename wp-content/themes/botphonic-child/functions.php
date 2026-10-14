@@ -1,4 +1,5 @@
 <?php
+
 /** * BOTPHONIC CHILD THEME — functions.php *
  * TABLE OF CONTENTS (priority order)
  * --------------------------------------------------------------------
@@ -23,6 +24,7 @@ if (!defined('BOTPHONIC_ALT_SLUG')) {
 
 $botphonic_includes = array(
 	'function-blog.php',
+	'function-blog-redirect.php',
 	'function-author.php',
 	'function-story.php',
 	'function-alternative.php',
@@ -34,6 +36,7 @@ $botphonic_includes = array(
 	'function-cpt.php',
 	'function-breadcrumb.php',
 	'function-schema.php',
+	'function-search.php',
 );
 
 foreach ($botphonic_includes as $botphonic_include) {
