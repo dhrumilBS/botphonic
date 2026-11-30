@@ -168,6 +168,45 @@ function botphonic_header_nav()
 }
 
 /**
+ * Announcement bar above the header (events, expos, launches).
+ *
+ * Set 'enabled' => false to hide it. It also hides itself after 'ends'
+ * (site timezone, Y-m-d, shown through the end of that day).
+ * 'message' allows <strong> only; 'meta' items take an icon from
+ * botphonic_header_icon(). Filter with botphonic_announcement.
+ *
+ * @return array|null Announcement data, or null when nothing should show.
+ */
+function botphonic_announcement()
+{
+	$bar = array(
+		'enabled' => true,
+		'ends'    => '2026-12-11',
+		'badge'   => 'GITEX Global 2026',
+		'message' => 'Meet the <strong>Botphonic team</strong> in Dubai',
+		'meta'    => array(
+			array('icon' => 'calendar', 'text' => '8–11 Dec 2026'),
+			array('icon' => 'map-pin', 'text' => 'Dubai Exhibition Centre, Expo City Dubai'),
+		),
+	);
+
+	$bar = apply_filters('botphonic_announcement', $bar);
+
+	if (empty($bar['enabled']) || empty($bar['message'])) {
+		return null;
+	}
+
+	if (!empty($bar['ends'])) {
+		$ends = date_create_immutable($bar['ends'] . ' 23:59:59', wp_timezone());
+		if ($ends && $ends < current_datetime()) {
+			return null;
+		}
+	}
+
+	return $bar;
+}
+
+/**
  * Lucide-style icons (24px grid, 2px stroke).
  */
 function botphonic_header_icon($name, $size = 20)
@@ -191,6 +230,7 @@ function botphonic_header_icon($name, $size = 20)
 		'smile'          => '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
 		'headphones'     => '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
 		'calendar'       => '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',
+		'map-pin'        => '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
 		'calendar-check' => '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m9 16 2 2 4-4"/>',
 		'trending'       => '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
 		'megaphone'      => '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',

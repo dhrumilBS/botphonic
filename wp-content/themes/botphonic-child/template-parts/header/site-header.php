@@ -12,7 +12,26 @@ defined('ABSPATH') || exit;
 
 $bph_nav = botphonic_header_nav();
 $bph_logo_id = (int) get_theme_mod('custom_logo');
+$bph_notice = botphonic_announcement();
+$bph_notice_kses = array('strong' => array());
 ?>
+<?php if ($bph_notice) : ?>
+	<div class="bpa" role="region" aria-label="Announcement">
+		<div class="bpa__inner">
+			<?php if (!empty($bph_notice['badge'])) : ?>
+				<span class="bpa__badge"><span class="bpa__dot" aria-hidden="true"></span><?php echo esc_html($bph_notice['badge']); ?></span>
+			<?php endif; ?>
+			<p class="bpa__msg"><?php echo wp_kses($bph_notice['message'], $bph_notice_kses); ?></p>
+			<?php if (!empty($bph_notice['meta'])) : ?>
+				<ul class="bpa__meta">
+					<?php foreach ($bph_notice['meta'] as $bph_meta) : ?>
+						<li><?php echo botphonic_header_icon($bph_meta['icon'] ?? '', 15); ?><span><?php echo esc_html($bph_meta['text']); ?></span></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+	</div>
+<?php endif; ?>
 <header id="wrapper-navbar" class="bph" data-bph>
 	<div class="bph__bar">
 		<a class="bph__logo" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php echo esc_attr(get_bloginfo('name') . ' home'); ?>">

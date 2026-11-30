@@ -262,6 +262,19 @@ $this->whitelistedParams['request.body[tree]'][] = array(
 )))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'currentUserIs', 'editor', array(wfWAFRuleComparisonSubject::create($this, 'server.empty', array (
 )))))))
 );
+$this->whitelistedParams['request.body[properties]'][] = array(
+'url' => '/.*/',
+'rules' => array (
+  0 => '9',
+),
+'conditional' => new wfWAFRuleComparisonGroup(new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'lengthGreaterThan', '0', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'breakdance_ajax_at_any_url'), array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '/^breakdance_/', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'action'), array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '/./', array(wfWAFRuleComparisonSubject::create($this, array('wordpress.plugins', 'oxygen'), array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '/./', array(wfWAFRuleComparisonSubject::create($this, array('wordpress.plugins', 'breakdance'), array (
+))))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'currentUserIs', 'administrator', array(wfWAFRuleComparisonSubject::create($this, 'server.empty', array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'currentUserIs', 'editor', array(wfWAFRuleComparisonSubject::create($this, 'server.empty', array (
+)))))))
+);
 $this->whitelistedParams['request.body[bbp_media_gif]'][] = array(
 'url' => '/.*/',
 'rules' => array (
@@ -7399,6 +7412,13 @@ wfWAFRuleComparisonSubject::create($this, array('request.body', 'content'), arra
 )),
 wfWAFRuleComparisonSubject::create($this, array('request.jsonBody', 'content'), array (
 ))))));
+$this->rules[968] = wfWAFRule::create($this, 968, NULL, 'xss', '100', 'WAF-RULE-968', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '/wp-json[\\/]mapster-wp-maps[\\/]+save-mapmaker/i', array(wfWAFRuleComparisonSubject::create($this, 'request.path', array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '/mapster-wp-maps[\\/]+save-mapmaker/i', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'rest_route'), array (
+)),
+wfWAFRuleComparisonSubject::create($this, array('request.queryString', 'rest_route'), array (
+))))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', new wfWAFRuleVariable($this, 'xssRegex', NULL), array(wfWAFRuleComparisonSubject::create($this, 'request.jsonBody', array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'currentUserIsNot', 'administrator', array(wfWAFRuleComparisonSubject::create($this, 'server.empty', array (
+))))));
 $this->rules[969] = wfWAFRule::create($this, 969, NULL, 'obji', '100', 'PHP Object Injection in Comments', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '#/wp-comments-post\\.php$#i', array(wfWAFRuleComparisonSubject::create($this, 'server.script_filename', array (
 )))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '/(^|;|{|})(?:O|C):\\d+:"(?!stdClass)[^"]+":/', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'comment'), array (
 )),
@@ -7440,6 +7460,37 @@ $this->rules[970] = wfWAFRule::create($this, 970, NULL, 'rce', '100', 'UpdraftPl
 )))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'versionLessThan', '2.26.12', array(wfWAFRuleComparisonSubject::create($this, array('wordpress.plugins', 'updraftplus'), array (
 )))))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '/\\.central\\.updraftplus\\.com$/i', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'key_name'), array (
 )))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'lengthGreaterThan', '0', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'udrpc_message'), array (
+))))));
+$this->rules[971] = wfWAFRule::create($this, 971, NULL, 'rce', '100', 'php2shell', 0, 'log', new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'equals', 'POST', array(wfWAFRuleComparisonSubject::create($this, 'request.method', array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '/^\\s*multipart\\/form-data\\s*(?:;|$)/i', array(wfWAFRuleComparisonSubject::create($this, array('request.headers', 'Content-Type'), array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'keyExists', 'PHP_SESSION_UPLOAD_PROGRESS', array(wfWAFRuleComparisonSubject::create($this, 'request.body', array (
+))))));
+$this->rules[972] = wfWAFRule::create($this, 972, NULL, 'file_download', '100', 'WAF-RULE-972', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '/wp-json[\\/]+contact-form-7[\\/]+v1[\\/]+contact-forms[\\/]+\\d+[\\/]+feedback/i', array(wfWAFRuleComparisonSubject::create($this, 'request.path', array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '/contact-form-7[\\/]+v1[\\/]+contact-forms[\\/]+\\d+[\\/]+feedback/i', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'rest_route'), array (
+)),
+wfWAFRuleComparisonSubject::create($this, array('request.queryString', 'rest_route'), array (
+))))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '/<!--\\s*wp:siteorigin-panels\\/layout-block\\b(?:(?!-->).)*?(?:@|\\\\u0040)import\\b/is', array(wfWAFRuleComparisonSubject::create($this, 'request.body', array (
+))))));
+$this->rules[973] = wfWAFRule::create($this, 973, NULL, 'file_upload', '100', 'YOOtheme Pro 5.0.0 - 5.0.52 - Unauthenticated Arbitrary File Upload', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '#^cache(?:/|$)#i', array(wfWAFRuleComparisonSubject::create($this, array('request.queryString', 'yootheme'), array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '#(?:^|/)yootheme/+cache(?:/|$)#i', array(wfWAFRuleComparisonSubject::create($this, 'request.path', array (
+))))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'keyMatches', '#^(?:fromfile|save)$#i', array(wfWAFRuleComparisonSubject::create($this, 'request.queryString', array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '#^cache(?:/|$).*\\.(?:php(?:[0-9]+)?|phtml|phps|pht|phar|shtml|htaccess|user\\.ini)[\\s./]*$#i', array(wfWAFRuleComparisonSubject::create($this, array('request.queryString', 'yootheme'), array (
+)))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '#(?:^|/)yootheme/+cache(?:/|$).*\\.(?:php(?:[0-9]+)?|phtml|phps|pht|phar|shtml|htaccess|user\\.ini)[\\s./]*$#i', array(wfWAFRuleComparisonSubject::create($this, 'request.path', array (
+)))))));
+$this->rules[974] = wfWAFRule::create($this, 974, NULL, 'lfi', '100', 'The Grid <= 2.8.1 - Unauthenticated Remote Code Execution', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'equals', 'the_grid_load_more', array(wfWAFRuleComparisonSubject::create($this, array('request.queryString', 'action'), array (
+)),
+wfWAFRuleComparisonSubject::create($this, array('request.body', 'action'), array (
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'match', '#(?:[a-z][a-z0-9.+\\-]://|\\.\\.|^\\s/)#i', array(wfWAFRuleComparisonSubject::create($this, array('request.body', 'grid_data'), array (
+  0 => 
+  array (
+    0 => 'filterKeys',
+    1 => '/^(?:the_grid_)?grid_skins$/i',
+    2 => '/.*/',
+    3 => '/^(?:php|css)$/',
+  ),
+)))), new wfWAFRuleLogicalOperator('AND'), new wfWAFRuleComparison($this, 'currentUserIsNot', 'administrator', array(wfWAFRuleComparisonSubject::create($this, 'server.empty', array (
+))))));
+$this->rules[975] = wfWAFRule::create($this, 975, NULL, 'rce', '100', 'WordPress Core 4.7.0 - 7.1.3 - Unauthenticated Upgrade-Window Staged-Installer Remote Code Execution', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'match', '#(?:^|[\\\\/])wp-content[\\\\/]+upgrade[\\\\/]+.+\\.ph(?:tml|p[0-9]?)(?:$|[\\\\/])#i', array(wfWAFRuleComparisonSubject::create($this, 'request.path', array (
 ))))));
 $this->rules[307] = wfWAFRule::create($this, 307, NULL, 'brute-force', '100', 'Known malicious User-Agents', 0, 'block', new wfWAFRuleComparisonGroup(new wfWAFRuleComparison($this, 'equals', 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.0)', array(wfWAFRuleComparisonSubject::create($this, array('request.headers', 'User-Agent'), array (
 )))), new wfWAFRuleLogicalOperator('OR'), new wfWAFRuleComparison($this, 'match', '#mozlila#i', array(wfWAFRuleComparisonSubject::create($this, array('request.headers', 'User-Agent'), array (

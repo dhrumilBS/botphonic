@@ -257,6 +257,47 @@ html.bph-locked { overflow: hidden; }
 	.bph *::before { transition-duration: 0.01ms !important; }
 }
 
+/* Announcement bar (above the header, scrolls away) */
+.bpa { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 7px 24px; background: #061827; color: #C3D2E0; font-family: var(--site-font, Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); font-size: 14px; font-weight: 500; line-height: 1.4; }
+.bpa *, .bpa *::before, .bpa *::after { box-sizing: border-box; }
+/* Brand glow: blue on the left, coral on the right, slowly drifting */
+.bpa::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 180% at 12% 50%, rgba(37, 99, 235, 0.55), transparent 60%), radial-gradient(40% 160% at 62% 130%, rgba(255, 126, 85, 0.16), transparent 65%), radial-gradient(55% 180% at 90% 50%, rgba(139, 92, 246, 0.45), transparent 60%); background-size: 140% 100%; animation: bpa-drift 14s ease-in-out infinite alternate; }
+.bpa::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.5px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+.bpa__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; }
+.bpa__badge { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(#0A2236, #0A2236) padding-box, linear-gradient(90deg, #3B82F6, #A855F7, #FF7E55) border-box; border: 1px solid transparent; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.bpa__dot { position: relative; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #FF7E55; }
+.bpa__dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: bpa-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.bpa__msg { margin: 0; color: #E4ECF4; }
+.bpa__msg strong { color: #fff; font-weight: 700; }
+.bpa__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; position: relative; padding: 0 0 0 17px; list-style: none; }
+/* Thin divider between the message and the date */
+.bpa__meta::before { content: ""; position: absolute; top: 50%; left: 0; width: 1px; height: 14px; background: rgba(255, 255, 255, 0.28); transform: translateY(-50%); }
+.bpa__meta li { display: inline-flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
+.bpa__meta li + li::before { content: ""; width: 4px; height: 4px; margin-right: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+.bpa__meta .bph-icon { display: block; color: #7DB2FF; }
+@keyframes bpa-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes bpa-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (max-width: 1100px) {
+	.bpa__meta li:last-child { display: none; }
+}
+@media (max-width: 767px) {
+	/* Two centred rows: badge + date, then the message */
+	.bpa { padding: 8px 16px; font-size: 13px; }
+	.bpa__inner { gap: 5px 10px; text-align: center; }
+	.bpa__badge { order: 1; gap: 6px; padding: 3px 10px; font-size: 10.5px; letter-spacing: 0.05em; }
+	.bpa__meta { order: 2; padding-left: 0; font-size: 12.5px; font-weight: 600; color: #E4ECF4; }
+	.bpa__meta .bph-icon { width: 14px; height: 14px; }
+	.bpa__meta::before { display: none; }
+	.bpa__msg { order: 3; flex-basis: 100%; font-size: 13px; }
+}
+@media (max-width: 359px) {
+	.bpa { padding: 8px 12px; }
+	.bpa__badge { font-size: 10px; padding: 3px 8px; }
+	.bpa__meta, .bpa__msg { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .bpa::before, .bpa__dot::after { animation: none; } }
+@media print { .bpa { display: none !important; } }
+
 @media print {
 	.bph { position: static; box-shadow: none; }
 	.bph::before { display: none; }
