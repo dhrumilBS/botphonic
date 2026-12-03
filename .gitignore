@@ -3,3 +3,6 @@
 
 # UpdraftPlus backups (full database dumps and site archives)
 /wp-content/updraft/
+
+# Claude Google Drive bridge log (auth failures with IPs)
+/wp-content/claude-gdrive-bridge.log

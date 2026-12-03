@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Site header and mega menu.
  *
@@ -19,15 +20,29 @@ $bph_notice_kses = array('strong' => array());
 	<div class="bpa" role="region" aria-label="Announcement">
 		<div class="bpa__inner">
 			<?php if (!empty($bph_notice['badge'])) : ?>
-				<span class="bpa__badge"><span class="bpa__dot" aria-hidden="true"></span><?php echo esc_html($bph_notice['badge']); ?></span>
+				<span class="bpa__badge">
+					<span class="bpa__dot" aria-hidden="true"></span>
+					<span class="bpa__long"><?php echo esc_html($bph_notice['badge']); ?></span>
+					<span class="bpa__short"><?php echo esc_html(!empty($bph_notice['badge_short']) ? $bph_notice['badge_short'] : $bph_notice['badge']); ?></span>
+				</span>
 			<?php endif; ?>
 			<p class="bpa__msg"><?php echo wp_kses($bph_notice['message'], $bph_notice_kses); ?></p>
+			<?php if (!empty($bph_notice['booth'])) : ?>
+				<span class="bpa__booth"><?php echo botphonic_header_icon('flag', 13); ?>Booth <strong><?php echo esc_html($bph_notice['booth']); ?></strong></span>
+			<?php endif; ?>
 			<?php if (!empty($bph_notice['meta'])) : ?>
 				<ul class="bpa__meta">
-					<?php foreach ($bph_notice['meta'] as $bph_meta) : ?>
-						<li><?php echo botphonic_header_icon($bph_meta['icon'] ?? '', 15); ?><span><?php echo esc_html($bph_meta['text']); ?></span></li>
+					<?php foreach ((array) $bph_notice['meta'] as $bph_meta) : ?>
+						<li><?php echo esc_html($bph_meta); ?></li>
 					<?php endforeach; ?>
 				</ul>
+			<?php endif; ?>
+			<?php if (!empty($bph_notice['cta']['url'])) : ?>
+				<a class="bpa__cta" href="<?php echo esc_url($bph_notice['cta']['url']); ?>" target="_blank" rel="noopener noreferrer">
+					<span class="bpa__cta-text"><?php echo esc_html(!empty($bph_notice['cta']['title']) ? $bph_notice['cta']['title'] : 'Learn more'); ?></span>
+					<span class="bpa__sr">(opens in a new tab)</span>
+					<?php echo botphonic_header_icon('arrow-right', 14); ?>
+				</a>
 			<?php endif; ?>
 		</div>
 	</div>
@@ -82,7 +97,7 @@ $bph_notice_kses = array('strong' => array());
 												<p class="bph-col__label" id="<?php echo esc_attr($bph_label_id); ?>"><?php echo esc_html($bph_col['label']); ?></p>
 											<?php endif; ?>
 
-											<ul class="bph-col__list<?php echo !empty($bph_col['items']) ? ' bph-col__list--rich' : ''; ?>"<?php echo $bph_has_label ? ' aria-labelledby="' . esc_attr($bph_label_id) . '"' : ''; ?>>
+											<ul class="bph-col__list<?php echo !empty($bph_col['items']) ? ' bph-col__list--rich' : ''; ?>" <?php echo $bph_has_label ? ' aria-labelledby="' . esc_attr($bph_label_id) . '"' : ''; ?>>
 												<?php foreach ((array) ($bph_col['items'] ?? array()) as $bph_link) : ?>
 													<li>
 														<a class="bph-mi" <?php echo botphonic_header_link_attrs($bph_link['url']); ?>>
