@@ -60,7 +60,7 @@ $bphub_page = botphonic_hub_boot(
 				'group' => 'voice',
 				'icon' => 'wand',
 				'line' => 'Design, test and deploy voice agents with no-code tools, plus staging and governance controls.',
-				'tasks' => array('No-code builder', 'Built-in testing', 'SOC 2 ready'),
+				'tasks' => array('No-code builder', 'Built-in testing', 'SOC 2 Type II ready'),
 			),
 			'voice-agent-templates' => array(
 				'group' => 'voice',

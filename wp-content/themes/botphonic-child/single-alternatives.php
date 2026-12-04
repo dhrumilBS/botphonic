@@ -191,7 +191,7 @@ $alt_body = trim(apply_filters('the_content', get_the_content()));
 							<a class="bpg-btn bpg-btn--coral" href="<?php echo esc_url($alt['cta_url']); ?>" <?php echo botphonic_alt_link_target($alt['cta_url']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute string. ?>>
 								<?php echo esc_html($alt['cta_text']); ?>
 							</a>
-							<p class="bpg-side-cta__note"><?php esc_html_e('No seat licences. Cancel anytime.', 'botphonic'); ?></p>
+							<p class="bpg-side-cta__note"><?php esc_html_e('No seat licenses. Cancel anytime.', 'botphonic'); ?></p>
 						</div>
 
 					</div>
@@ -222,7 +222,7 @@ $alt_body = trim(apply_filters('the_content', get_the_content()));
 					<?php if (!empty($alt['method'])): ?>
 						<section class="bpg-alt-sec common-content-box" aria-labelledby="bpg-alt-method">
 							<h2 class="bpg-alt-sec__title" id="bpg-alt-method">
-								<?php echo esc_html('' !== $alt['method_title'] ? $alt['method_title'] : __('How we analyse', 'botphonic')); ?>
+								<?php echo esc_html('' !== $alt['method_title'] ? $alt['method_title'] : __('How we analyze', 'botphonic')); ?>
 							</h2>
 							<div class="bpg-alt-prose">
 								<?php echo botphonic_alt_prose($alt['method']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitised in botphonic_alt_prose(). ?>

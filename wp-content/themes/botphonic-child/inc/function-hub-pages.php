@@ -395,7 +395,8 @@ function botphonic_hub_entity_facts()
 {
 	$facts = array(
 		'product' => array(
-			// No email pricing
+			// Voice AI features (included in these plans) get a Service node.
+			// Email products have no 'plan' and get none.
 			'ai-phone-call' => array('plan' => 'Starter'),
 			'ai-agent-studio' => array('plan' => 'Starter', 'name' => 'AI Agent Studio'),
 			'voice-agent-templates' => array('plan' => 'Starter'),
@@ -414,59 +415,6 @@ function botphonic_hub_entity_facts()
 	);
 
 	return (array) apply_filters('botphonic_hub_entity_facts', $facts);
-}
-
-function botphonic_hub_plan_prices()
-{
-	static $prices = null;
-
-	if (null !== $prices) {
-		return $prices;
-	}
-
-	// Fallback prices
-	$prices = array('Starter' => 12.0, 'Pro' => 36.0);
-	// Pricing page cache
-	$url = add_query_arg(array('billingCycle' => 'Yearly', 'currency' => 'USD'), 'https://api.botphonic.ai/api/plans');
-	$plans = get_option('bp_pricing_' . md5($url) . '_last');
-
-	if (is_array($plans)) {
-		foreach ($plans as $plan) {
-			if (is_array($plan) && !empty($plan['name']) && empty($plan['isWalletPlan']) && isset($plan['price']) && is_numeric($plan['price'])) {
-				$prices[(string) $plan['name']] = (float) $plan['price'];
-			}
-		}
-	}
-
-	return $prices;
-}
-
-function botphonic_hub_plan_offer($plan)
-{
-	$prices = botphonic_hub_plan_prices();
-	if (empty($prices[$plan]) || $prices[$plan] <= 0) {
-		return array();
-	}
-
-	$price = number_format($prices[$plan], 2, '.', '');
-
-	return array(
-		'@type' => 'Offer',
-		'name' => $plan . ' plan, billed yearly',
-		'price' => $price,
-		'priceCurrency' => 'USD',
-		'priceSpecification' => array(
-			'@type' => 'UnitPriceSpecification',
-			'price' => $price,
-			'priceCurrency' => 'USD',
-			'billingIncrement' => 1,
-			'unitText' => 'month',
-			'billingDuration' => 12,
-		),
-		'availability' => 'https://schema.org/InStock',
-		'url' => home_url('/pricing/'),
-		'seller' => array('@id' => home_url('/#organization')),
-	);
 }
 
 function botphonic_hub_entity($post, $hub_key)
@@ -495,18 +443,20 @@ function botphonic_hub_entity($post, $hub_key)
 	$entity = array();
 
 	if ('product' === $hub_key) {
-		$offer = !empty($fact['plan']) ? botphonic_hub_plan_offer((string) $fact['plan']) : array();
-		if ($offer) {
+		// Feature pages describe parts of one subscription, not products sold
+		// on their own, so they are a Service without offers. Product + Offer
+		// stays on the Pricing page and the homepage, where plans are priced.
+		if (!empty($fact['plan'])) {
 			$entity = array(
-				'@type' => 'Product',
-				'@id' => $url . '#product',
+				'@type' => 'Service',
+				'@id' => $url . '#service',
 				'name' => $name,
+				'serviceType' => !empty($fact['category']) ? (string) $fact['category'] : 'AI voice agent software',
 				'description' => $description,
 				'url' => $url,
 				'image' => $image,
+				'provider' => $organization,
 				'brand' => array('@type' => 'Brand', 'name' => 'Botphonic'),
-				'category' => !empty($fact['category']) ? (string) $fact['category'] : 'AI voice agent software',
-				'offers' => $offer,
 			);
 		}
 	} elseif ('solution' === $hub_key) {

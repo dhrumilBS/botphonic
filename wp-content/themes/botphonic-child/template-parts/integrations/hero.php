@@ -65,7 +65,7 @@ $bpi_overlap = !empty($bpi_page['facts']['items']) && (empty($bpi_page['sections
 				<ul class="bpi-proof" aria-label="Botphonic ratings and customer count">
 					<li><span class="bpi-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on G2</li>
 					<li><strong>4.8</strong> on Capterra</li>
-					<li><strong>500+</strong> businesses</li>
+					<li><strong><?php echo esc_html(botphonic_customer_count()); ?></strong> businesses</li>
 				</ul>
 			</div>
 

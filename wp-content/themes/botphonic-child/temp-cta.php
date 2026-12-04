@@ -163,10 +163,10 @@ get_header();
       <div class="bpb-ep" id="ep02">
         <div class="bpb-ep-rows">
           <div class="xf xf--w"><label>Headline</label><input id="f02-hl" value="These Are Real Results From Real Businesses" oninput="u02()"></div>
-          <div class="xf xf--f"><label>Subtext</label><textarea id="f02-sub" oninput="u02()">Join 500+ teams using Botphonic to automate appointments without losing the human touch.</textarea></div>
+          <div class="xf xf--f"><label>Subtext</label><textarea id="f02-sub" oninput="u02()">Join <?php echo esc_html(botphonic_customer_count()); ?> teams using Botphonic to automate appointments without losing the human touch.</textarea></div>
           <div class="xf"><label>Button Text</label><input id="f02-bt" value="Get Started Free" oninput="u02()"></div>
           <div class="xf xf--w"><label>Button URL</label><input id="f02-bl" value="https://app.botphonic.ai/register/" oninput="u02()"></div>
-          <div class="xf"><label>Trust Text</label><input id="f02-trust" value="No credit card required" oninput="u02()"></div>
+          <div class="xf"><label>Trust Text</label><input id="f02-trust" value="14-day free trial" oninput="u02()"></div>
           <div class="xdyn">
             <div class="xdyn__lbl">Stats (Number · Label) <button class="xadd" onclick="xAddStat('stat02-rows','u02')">+ Add</button></div>
             <div id="stat02-rows">
@@ -184,12 +184,12 @@ get_header();
             <div class="mp-numbers" id="l02-stats"></div>
             <div class="mp-copy">
               <h4 id="l02-hl">These Are Real Results From Real Businesses</h4>
-              <p id="l02-sub">Join 500+ teams using Botphonic to automate appointments without losing the human touch.</p>
+              <p id="l02-sub">Join <?php echo esc_html(botphonic_customer_count()); ?> teams using Botphonic to automate appointments without losing the human touch.</p>
             </div>
           </div>
           <div class="mp-right">
             <a id="l02-btn" href="https://app.botphonic.ai/register/" class="bp-btn button bp-btn-primary bp-btn-lg">Get Started Free <svg class="arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
-            <div class="mp-trust"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg><span id="l02-trust">No credit card required</span></div>
+            <div class="mp-trust"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-check"><polyline points="20 6 9 17 4 12"></polyline></svg><span id="l02-trust">14-day free trial</span></div>
           </div>
         </div></div></div>
       </div></div>
@@ -208,7 +208,7 @@ get_header();
       </div>
       <div class="bpb-ep" id="ep03">
         <div class="bpb-ep-rows">
-          <div class="xf"><label>Eyebrow</label><input id="f03-eye" value="Free · No Credit Card" oninput="u03()"></div>
+          <div class="xf"><label>Eyebrow</label><input id="f03-eye" value="Free 14-Day Trial" oninput="u03()"></div>
           <div class="xf xf--w"><label>Headline</label><input id="f03-hl" value="Let AI Handle Your Bookings While You Sleep" oninput="u03()"></div>
           <div class="xf xf--f"><label>Subtext</label><textarea id="f03-sub" oninput="u03()">Botphonic's voice AI picks up every call, qualifies the lead, and schedules the meeting - automatically, around the clock.</textarea></div>
           <div class="xf"><label>Button 1 Text</label><input id="f03-b1t" value="Start Booking Automatically" oninput="u03()"></div>
@@ -219,7 +219,7 @@ get_header();
             <div class="xdyn__lbl">Footer Ticks <button class="xadd" onclick="xAddTick('tick03-rows','u03')">+ Add</button></div>
             <div id="tick03-rows">
               <div class="xdyn-row"><input value="No setup fee" oninput="u03()"><button class="xrm" onclick="xRm(this,'tick03-rows',u03)">✕</button></div>
-              <div class="xdyn-row"><input value="HIPAA &amp; SOC2" oninput="u03()"><button class="xrm" onclick="xRm(this,'tick03-rows',u03)">✕</button></div>
+              <div class="xdyn-row"><input value="HIPAA-ready &amp; SOC 2 Type II ready" oninput="u03()"><button class="xrm" onclick="xRm(this,'tick03-rows',u03)">✕</button></div>
               <div class="xdyn-row"><input value="Live in 48 hours" oninput="u03()"><button class="xrm" onclick="xRm(this,'tick03-rows',u03)">✕</button></div>
             </div>
           </div>
@@ -227,7 +227,7 @@ get_header();
       </div>
       <div class="bpb-card__preview bpg-single bpg-article"><div class="single-content-inner" id="pv03">
         <div class="cta-wrap" style="padding-top:0"><div class="cta-block"><div class="cta-spotlight-card">
-          <div class="sc-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span id="l03-eye">Free · No Credit Card</span></div>
+          <div class="sc-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span id="l03-eye">Free 14-Day Trial</span></div>
           <h3 id="l03-hl">Let AI Handle Your Bookings <em>While You Sleep</em></h3>
           <p id="l03-sub">Botphonic's voice AI picks up every call, qualifies the lead, and schedules the meeting - automatically, around the clock.</p>
           <div class="sc-btns">
@@ -304,8 +304,8 @@ get_header();
           <div class="xdyn">
             <div class="xdyn__lbl">Trust Items <button class="xadd" onclick="xAddTick('trust05-rows','u05')">+ Add</button></div>
             <div id="trust05-rows">
-              <div class="xdyn-row"><input value="SOC2 Certified" oninput="u05()"><button class="xrm" onclick="xRm(this,'trust05-rows',u05)">✕</button></div>
-              <div class="xdyn-row"><input value="HIPAA Compliant" oninput="u05()"><button class="xrm" onclick="xRm(this,'trust05-rows',u05)">✕</button></div>
+              <div class="xdyn-row"><input value="SOC 2 Type II Ready" oninput="u05()"><button class="xrm" onclick="xRm(this,'trust05-rows',u05)">✕</button></div>
+              <div class="xdyn-row"><input value="HIPAA-Ready" oninput="u05()"><button class="xrm" onclick="xRm(this,'trust05-rows',u05)">✕</button></div>
               <div class="xdyn-row"><input value="50+ Integrations" oninput="u05()"><button class="xrm" onclick="xRm(this,'trust05-rows',u05)">✕</button></div>
             </div>
           </div>
@@ -348,7 +348,7 @@ get_header();
           <div class="xf xf--f"><label>Subtext</label><textarea id="f06-sub" oninput="u06()">Botphonic handles reservations, delivery updates, and customer questions - so your staff can focus on the experience.</textarea></div>
           <div class="xf"><label>Button Text</label><input id="f06-bt" value="Start Free Trial" oninput="u06()"></div>
           <div class="xf xf--w"><label>Button URL</label><input id="f06-bl" value="https://app.botphonic.ai/register/" oninput="u06()"></div>
-          <div class="xf xf--f"><label>Note (below button)</label><input id="f06-note" value="No credit card · Cancel anytime" oninput="u06()"></div>
+          <div class="xf xf--f"><label>Note (below button)</label><input id="f06-note" value="14-day free trial · Cancel anytime" oninput="u06()"></div>
         </div>
       </div>
       <div class="bpb-card__preview bpg-single bpg-article"><div class="single-content-inner" id="pv06">
@@ -362,7 +362,7 @@ get_header();
             </div>
             <div class="oi-actions">
               <a id="l06-btn" href="https://app.botphonic.ai/register/" class="bp-btn button bp-btn-orange bp-btn-lg">Start Free Trial <svg class="arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
-              <div class="no-cc" id="l06-note">No credit card · Cancel anytime</div>
+              <div class="no-cc" id="l06-note">14-day free trial · Cancel anytime</div>
             </div>
           </div>
         </div></div></div>
@@ -383,14 +383,14 @@ get_header();
       <div class="bpb-ep" id="ep07">
         <div class="bpb-ep-rows">
           <div class="xf xf--w"><label>Main text (plain)</label><input id="f07-txt" value="Want to see this in your workflow?" oninput="u07()"></div>
-          <div class="xf xf--w"><label>Highlighted text (span)</label><input id="f07-span" value="Get a personalised Botphonic demo in 20 minutes." oninput="u07()"></div>
+          <div class="xf xf--w"><label>Highlighted text (span)</label><input id="f07-span" value="Get a personalized Botphonic demo in 20 minutes." oninput="u07()"></div>
           <div class="xf"><label>Button Text</label><input id="f07-bt" value="Book Demo" oninput="u07()"></div>
           <div class="xf xf--w"><label>Button URL</label><input id="f07-bl" value="https://calendly.com/contact-botphonic/product-discovery" oninput="u07()"></div>
         </div>
       </div>
       <div class="bpb-card__preview bpg-single bpg-article"><div class="single-content-inner" id="pv07">
         <div class="cta-wrap" style="padding-top:0"><div class="cta-block"><div class="cta-minimal-nudge">
-          <div class="mn-text"><span id="l07-txt">Want to see this in your workflow?</span> <span id="l07-span">Get a personalised Botphonic demo in 20 minutes.</span></div>
+          <div class="mn-text"><span id="l07-txt">Want to see this in your workflow?</span> <span id="l07-span">Get a personalized Botphonic demo in 20 minutes.</span></div>
           <a id="l07-btn" href="https://calendly.com/contact-botphonic/product-discovery" class="bp-btn button bp-btn-primary bp-btn-sm">Book Demo <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
         </div></div></div>
       </div></div>
@@ -416,15 +416,15 @@ get_header();
           <div class="xdyn">
             <div class="xdyn__lbl">Buttons <button class="xadd" onclick="xAddBtn('btn08-rows','u08')">+ Add</button></div>
             <div id="btn08-rows">
-              <div class="xdyn-row"><input value="Start Free - No Card Needed" oninput="u08()"><input class="url" value="https://app.botphonic.ai/register/" oninput="u08()"><input placeholder="Class" value="bp-btn button bp-btn-primary bp-btn-lg" oninput="u08()"><button class="xrm" onclick="xRm(this,'btn08-rows',u08)">✕</button></div>
+              <div class="xdyn-row"><input value="Start 14-Day Free Trial" oninput="u08()"><input class="url" value="https://app.botphonic.ai/register/" oninput="u08()"><input placeholder="Class" value="bp-btn button bp-btn-primary bp-btn-lg" oninput="u08()"><button class="xrm" onclick="xRm(this,'btn08-rows',u08)">✕</button></div>
               <div class="xdyn-row"><input value="Book a Live Demo" oninput="u08()"><input class="url" value="https://calendly.com/contact-botphonic/product-discovery" oninput="u08()"><input placeholder="Class" value="bp-btn button bp-btn-outline-white bp-btn-lg" oninput="u08()"><button class="xrm" onclick="xRm(this,'btn08-rows',u08)">✕</button></div>
             </div>
           </div>
           <div class="xdyn">
             <div class="xdyn__lbl">Trust Items <button class="xadd" onclick="xAddTick('trust08-rows','u08')">+ Add</button></div>
             <div id="trust08-rows">
-              <div class="xdyn-row"><input value="SOC2 Certified" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
-              <div class="xdyn-row"><input value="HIPAA Compliant" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
+              <div class="xdyn-row"><input value="SOC 2 Type II Ready" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
+              <div class="xdyn-row"><input value="HIPAA-Ready" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
               <div class="xdyn-row"><input value="Live in 48 Hours" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
               <div class="xdyn-row"><input value="Cancel Anytime" oninput="u08()"><button class="xrm" onclick="xRm(this,'trust08-rows',u08)">✕</button></div>
             </div>
@@ -566,8 +566,8 @@ get_header();
           <div class="xdyn">
             <div class="xdyn__lbl">Trust Badges <button class="xadd" onclick="xAddTick('trust11-rows','u11')">+ Add</button></div>
             <div id="trust11-rows">
-              <div class="xdyn-row"><input value="SOC2 Certified" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
-              <div class="xdyn-row"><input value="HIPAA Compliant" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
+              <div class="xdyn-row"><input value="SOC 2 Type II Ready" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
+              <div class="xdyn-row"><input value="HIPAA-Ready" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
               <div class="xdyn-row"><input value="GDPR Ready" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
               <div class="xdyn-row"><input value="99.9% Uptime SLA" oninput="u11()"><button class="xrm" onclick="xRm(this,'trust11-rows',u11)">✕</button></div>
             </div>

@@ -19,8 +19,8 @@ $bpg_cat_name = !empty($bpg_categories) ? $bpg_categories[0]->name : 'AI Technol
 <article <?php post_class('bpg-article'); ?> id="post-<?php the_ID(); ?>">
 	<div class="single-hero-inside">
 
-		<div class="bpg-summarize">
-			<p class="bpg-summarize__label">Summarise this article with</p>
+		<div class="bpg-summarize" data-nosnippet>
+			<p class="bpg-summarize__label">Summarize this article with</p>
 			<div class="bpg-summarize__row">
 				<a id="chatgpt-link" class="bpg-summarize__btn" target="_blank" rel="noopener nofollow">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 102" fill="none" aria-hidden="true" focusable="false">

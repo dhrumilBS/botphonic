@@ -18,11 +18,11 @@
 				Start Building Free →
 			</a>
 		</div>
-		<p style="font-size:0.8rem;">No credit card · Deploy in minutes · 7-Days free Trial</p>
+		<p style="font-size:0.8rem;">14-day free trial · $1 card check, refunded within 48 hours · Deploy in minutes</p>
 		<div class="hero-trust">
 			<span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
 					<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-				</svg> SOC 2 Ready </span>
+				</svg> SOC 2 Type II Ready </span>
 			<span class="trust-sep">·</span>
 			<span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
 					<rect x="2" y="3" width="20" height="14" rx="2" />
@@ -68,7 +68,7 @@
 				<div class="trust-stat-icon"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 						<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
 					</svg> </div>
-				<div class="trust-stat-text"> <strong>Compliance-Ready</strong> <span>SOC 2, GDPR, HIPAA aligned</span> </div>
+				<div class="trust-stat-text"> <strong>Compliance-Ready</strong> <span>SOC 2 Type II ready, HIPAA-ready, GDPR aligned</span> </div>
 			</div>
 		</div>
 	</div>
@@ -595,7 +595,7 @@ $workflow = [
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>',
 				"title" => 'SOC 2 Type II Ready',
-				"text" => 'Protects data through security controls that meets the standards of SOC 2 Trust Service Criteria.',
+				"text" => 'Protects data with security controls mapped to the SOC 2 Trust Services Criteria.',
 			],
 			[
 				"badge" => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

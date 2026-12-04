@@ -117,7 +117,7 @@ $botphonic_footer_columns = array(
 			<?php foreach ($botphonic_footer_columns as $column_key => $column) : ?>
 			<div class="bf-footer-links">
 				<div class="footer-items">
-					<h2 class="widget-title"><?php echo esc_html($column['title']); ?></h2>
+					<p class="widget-title"><?php echo esc_html($column['title']); ?></p>
 					<ul class="menu" id="<?php echo esc_attr('bf-footer-menu-' . $column_key); ?>">
 						<?php foreach ($column['links'] as $link) : ?>
 						<li>

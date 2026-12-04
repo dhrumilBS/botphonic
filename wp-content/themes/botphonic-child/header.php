@@ -19,21 +19,26 @@ defined('ABSPATH') || exit;
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="profile" href="http://gmpg.org/xfn/11">
 	<?php
-	// The integration templates (inc/function-integration-pages.php) never show
-	// the featured image, so it isn't preloaded there; it stays the share image.
-	// The hubs (inc/function-hub-pages.php) show it with their own srcset/sizes
-	// and fetchpriority="high", so a preload here would fetch a second copy.
-	$bp_hides_thumbnail = (function_exists('botphonic_integration_active_key') && '' !== botphonic_integration_active_key())
-		|| (function_exists('botphonic_hub_active_key') && '' !== botphonic_hub_active_key());
-	if (has_post_thumbnail() && !$bp_hides_thumbnail) {
+	// Preload the featured image only on the templates that show it as the
+	// hero, at the size each one renders (single.php and
+	// single-success-stories.php use 'full', single-alternatives.php 'large').
+	// Pages, hubs and integration templates either don't show it or render
+	// their own srcset, so a preload there would fetch an unused copy.
+	$bp_preload_size = '';
+	$preload_media = '';
+	if (function_exists('botphonic_is_blog_single_view') && botphonic_is_blog_single_view()) {
+		$bp_preload_size = 'full';
+		$preload_media = ' media="(min-width: 768px)"';
+	} elseif (function_exists('botphonic_is_alt_single_view') && botphonic_is_alt_single_view()) {
+		$bp_preload_size = 'large';
+	} elseif (function_exists('botphonic_is_story_single_view') && botphonic_is_story_single_view()) {
+		$bp_preload_size = 'full';
+	}
+	if ('' !== $bp_preload_size && has_post_thumbnail()) {
 		$thumb_id = get_post_thumbnail_id();
-		$image_src = wp_get_attachment_image_url($thumb_id, 'full');
-		$image_srcset = wp_get_attachment_image_srcset($thumb_id, 'full');
-		$image_sizes = wp_get_attachment_image_sizes($thumb_id, 'full');
-		$preload_media = '';
-		if (function_exists('botphonic_is_blog_single_view') && botphonic_is_blog_single_view()) {
-			$preload_media = ' media="(min-width: 768px)"';
-		}
+		$image_src = wp_get_attachment_image_url($thumb_id, $bp_preload_size);
+		$image_srcset = wp_get_attachment_image_srcset($thumb_id, $bp_preload_size);
+		$image_sizes = wp_get_attachment_image_sizes($thumb_id, $bp_preload_size);
 
 		if ($image_src) {
 			echo sprintf(
@@ -52,17 +57,14 @@ defined('ABSPATH') || exit;
 	<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
 	<link rel="dns-prefetch" href="//www.google-analytics.com">
 
-	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
-
-
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17195576956"></script>
-	<script async>
+	<?php
+	// Google Ads (AW-17195576956) loads through the GTM container below, so
+	// gtag.js isn't loaded twice. The gtag() stub keeps consent-mode and
+	// conversion calls working.
+	?>
+	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag() { dataLayer.push(arguments); }
-		gtag('js', new Date());
-		gtag('config', 'AW-17195576956');
 	</script>
 
 	<script async>

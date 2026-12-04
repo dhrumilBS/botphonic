@@ -17,30 +17,30 @@ $bph_notice = botphonic_announcement();
 $bph_notice_kses = array('strong' => array());
 ?>
 <?php if ($bph_notice) : ?>
-	<div class="bpa" role="region" aria-label="Announcement">
-		<div class="bpa__inner">
+	<div class="bph-ann" role="region" aria-label="Announcement" data-nosnippet>
+		<div class="bph-ann__inner">
 			<?php if (!empty($bph_notice['badge'])) : ?>
-				<span class="bpa__badge">
-					<span class="bpa__dot" aria-hidden="true"></span>
-					<span class="bpa__long"><?php echo esc_html($bph_notice['badge']); ?></span>
-					<span class="bpa__short"><?php echo esc_html(!empty($bph_notice['badge_short']) ? $bph_notice['badge_short'] : $bph_notice['badge']); ?></span>
+				<span class="bph-ann__badge">
+					<span class="bph-ann__dot" aria-hidden="true"></span>
+					<span class="bph-ann__long"><?php echo esc_html($bph_notice['badge']); ?></span>
+					<span class="bph-ann__short"><?php echo esc_html(!empty($bph_notice['badge_short']) ? $bph_notice['badge_short'] : $bph_notice['badge']); ?></span>
 				</span>
 			<?php endif; ?>
-			<p class="bpa__msg"><?php echo wp_kses($bph_notice['message'], $bph_notice_kses); ?></p>
+			<p class="bph-ann__msg"><?php echo wp_kses($bph_notice['message'], $bph_notice_kses); ?></p>
 			<?php if (!empty($bph_notice['booth'])) : ?>
-				<span class="bpa__booth"><?php echo botphonic_header_icon('flag', 13); ?>Booth <strong><?php echo esc_html($bph_notice['booth']); ?></strong></span>
+				<span class="bph-ann__booth"><?php echo botphonic_header_icon('flag', 13); ?>Booth <strong><?php echo esc_html($bph_notice['booth']); ?></strong></span>
 			<?php endif; ?>
 			<?php if (!empty($bph_notice['meta'])) : ?>
-				<ul class="bpa__meta">
+				<ul class="bph-ann__meta">
 					<?php foreach ((array) $bph_notice['meta'] as $bph_meta) : ?>
 						<li><?php echo esc_html($bph_meta); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
 			<?php if (!empty($bph_notice['cta']['url'])) : ?>
-				<a class="bpa__cta" href="<?php echo esc_url($bph_notice['cta']['url']); ?>" target="_blank" rel="noopener noreferrer">
-					<span class="bpa__cta-text"><?php echo esc_html(!empty($bph_notice['cta']['title']) ? $bph_notice['cta']['title'] : 'Learn more'); ?></span>
-					<span class="bpa__sr">(opens in a new tab)</span>
+				<a class="bph-ann__cta" href="<?php echo esc_url($bph_notice['cta']['url']); ?>" target="_blank" rel="noopener noreferrer">
+					<span class="bph-ann__cta-text"><?php echo esc_html(!empty($bph_notice['cta']['title']) ? $bph_notice['cta']['title'] : 'Learn more'); ?></span>
+					<span class="bph-ann__sr">(opens in a new tab)</span>
 					<?php echo botphonic_header_icon('arrow-right', 14); ?>
 				</a>
 			<?php endif; ?>

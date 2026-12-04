@@ -51,7 +51,7 @@ function botphonic_solution_page_registry()
 			'ai-customer-service'    => array('label' => 'AI Customer Service', 'id' => 2820),
 			'ai-phone-call'          => array('label' => 'AI Phone Call', 'id' => 4550),
 			'ai-sales-assistant'     => array('label' => 'AI Sales Assistant', 'id' => 5588),
-			'ai-call-centre'         => array('label' => 'AI Call Centre', 'id' => 5655),
+			'ai-call-centre'         => array('label' => 'AI Call Center', 'id' => 5655),
 			'ai-appointment-setter'  => array('label' => 'AI Appointment Setter', 'id' => 13555),
 			'ai-telemarketing'       => array('label' => 'AI Telemarketing', 'id' => 13653),
 			'ai-appointment-booking' => array('label' => 'AI Appointment Booking', 'id' => 6304),
@@ -215,8 +215,147 @@ function botphonic_solution_sitemap_links($family)
 		$label = isset($page['label']) ? (string) $page['label'] : ucwords(str_replace('-', ' ', $uri));
 		// Use the published page's canonical permalink after a parent change.
 		$page_id = isset($page['id']) ? absint($page['id']) : 0;
+		// Draft or deleted pages (e.g. technology) would link to a 404.
+		if ($page_id && 'publish' !== get_post_status($page_id)) {
+			continue;
+		}
 		$permalink = $page_id ? get_permalink($page_id) : false;
 		$links[$label] = $permalink ? $permalink : home_url('/' . user_trailingslashit($uri));
+	}
+
+	return $links;
+}
+
+/**
+ * Registry key of a solution page (e.g. 'healthcare', 'ai-receptionist').
+ *
+ * @param int|WP_Post|null $post Page; queried page by default.
+ * @return string Empty when the page is not in the registry.
+ */
+function botphonic_solution_page_key($post = null)
+{
+	$post = null === $post ? get_queried_object() : get_post($post);
+	$family = $post instanceof WP_Post ? botphonic_solution_family($post) : '';
+	$registry = botphonic_solution_page_registry();
+
+	if ('' === $family || empty($registry[$family]) || !is_array($registry[$family])) {
+		return '';
+	}
+
+	$uri = trim((string) get_page_uri($post), '/');
+	foreach ($registry[$family] as $key => $page) {
+		if ((isset($page['id']) && (int) $page['id'] === (int) $post->ID) || $key === $uri) {
+			return (string) $key;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Blog guides and customer stories linked from each solution page, keyed
+ * like botphonic_solution_page_registry(). Each entry is
+ * array(type, slug[, label]) with type 'post', 'story' or 'page'.
+ *
+ * @return array<string, array<int, array>>
+ */
+function botphonic_solution_related_map()
+{
+	$map = array(
+		'healthcare' => array(
+			array('post', 'hipaa-compliant-ai-appointment-scheduling-for-clinics'),
+			array('post', 'why-clinics-need-a-hipaa-compliant-ai-receptionist'),
+		),
+		'car-dealerships' => array(
+			array('post', 'best-ai-call-center-software-for-dealerships'),
+		),
+		'home-services' => array(
+			array('post', 'best-ai-appointment-booking-tool-for-home-services'),
+			array('story', 'ai-voice-agent-for-carpet-cleaning-business'),
+			array('story', 'ai-assistant-case-study-for-waterproofing-company'),
+		),
+		'education' => array(
+			array('post', 'best-ai-appointment-booking-software-for-schools-universities'),
+		),
+		'agency' => array(
+			array('story', 'ecommerce-ai-monetization-case-study'),
+			array('page', 'become-a-partner', __('Partner program', 'botphonic')),
+		),
+		'ai-receptionist' => array(
+			array('post', 'best-ai-receptionist-software'),
+			array('post', 'ai-receptionist-pricing'),
+			array('post', 'ai-receptionist-roi'),
+			array('post', 'ai-receptionists-pros-and-cons-you-must-know'),
+			array('post', 'free-ai-receptionist-script-templates'),
+			array('post', 'ai-receptionist-reviews'),
+		),
+		'ai-customer-service' => array(
+			array('post', 'reduce-hold-time-call-center'),
+			array('post', 'call-abandonment-rate'),
+			array('post', 'handle-call-center-call-volume-spike'),
+		),
+		'ai-sales-assistant' => array(
+			array('post', 'ai-sales-assistant-for-small-business'),
+			array('post', 'ai-sales-prospecting'),
+		),
+		'ai-call-centre' => array(
+			array('post', 'ai-call-center-software-pricing-plans-and-cost-comparison'),
+			array('post', 'ai-call-center-crm-integration'),
+		),
+		'ai-telemarketing' => array(
+			array('post', 'does-ai-cold-calling-work'),
+		),
+		'ai-phone-call' => array(
+			array('post', 'what-is-an-ai-phone-call-a-beginners-guide-to-voice-automation'),
+			array('post', 'ai-phone-call-system-architecture-explained'),
+		),
+		'ai-appointment-booking' => array(
+			array('post', 'top-ai-scheduling-platforms-compared'),
+		),
+	);
+
+	return (array) apply_filters('botphonic_solution_related_map', $map);
+}
+
+/**
+ * Published related links for a solution page.
+ *
+ * @param int|WP_Post|null $post Page; queried page by default.
+ * @return array<int, array{url:string,title:string,type:string}>
+ */
+function botphonic_solution_related_links($post = null)
+{
+	$key = botphonic_solution_page_key($post);
+	$map = botphonic_solution_related_map();
+
+	if ('' === $key || empty($map[$key])) {
+		return array();
+	}
+
+	$types = array(
+		'post' => array('post', __('Guide', 'botphonic')),
+		'story' => array(function_exists('botphonic_story_post_type') ? botphonic_story_post_type() : 'success-stories', __('Customer story', 'botphonic')),
+		'page' => array('page', __('Page', 'botphonic')),
+	);
+	$links = array();
+
+	foreach ((array) $map[$key] as $entry) {
+		$type = isset($entry[0]) ? (string) $entry[0] : '';
+		$slug = isset($entry[1]) ? (string) $entry[1] : '';
+		if (!isset($types[$type]) || '' === $slug) {
+			continue;
+		}
+
+		$target = get_page_by_path($slug, OBJECT, $types[$type][0]);
+		if (!$target instanceof WP_Post || 'publish' !== $target->post_status || '' !== (string) $target->post_password) {
+			continue;
+		}
+
+		$links[] = array(
+			'url' => (string) get_permalink($target),
+			'title' => html_entity_decode(wp_strip_all_tags(get_the_title($target)), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+			'type' => !empty($entry[2]) ? (string) $entry[2] : $types[$type][1],
+		);
 	}
 
 	return $links;

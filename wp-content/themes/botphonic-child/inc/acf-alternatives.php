@@ -198,7 +198,7 @@ function botphonic_alt_register_fields()
 					'label' => __('Methodology Section Title', 'botphonic'),
 					'name' => 'methodology_title',
 					'type' => 'text',
-					'default_value' => 'How we analysed and selected these alternatives',
+					'default_value' => 'How we analyzed and selected these alternatives',
 				),
 				array(
 					'key' => 'field_bpalt_methodology_content',

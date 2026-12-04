@@ -9,6 +9,9 @@
  * Accepted $args:
  *   variant  'default' | 'featured'  Featured spans the grid on >=768px.
  *   flag     string                  Optional ribbon label, e.g. "Latest".
+ *   eager    bool                    Load the image eagerly with high priority.
+ *                                    Defaults to true for the first card of a
+ *                                    listing's main loop (the likely LCP image).
  *
  * @package Botphonic
  */
@@ -16,6 +19,9 @@
 defined('ABSPATH') || exit;
 $bpg_variant = isset($args['variant']) ? $args['variant'] : 'default';
 $bpg_flag = isset($args['flag']) ? $args['flag'] : '';
+$bpg_eager = isset($args['eager'])
+    ? (bool) $args['eager']
+    : (!is_singular() && in_the_loop() && 0 === (int) $GLOBALS['wp_query']->current_post);
 $bpg_permalink = get_permalink();
 $bpg_title = get_the_title();
 $bpg_author_id = (int) get_post_field('post_author', get_the_ID());
@@ -34,14 +40,15 @@ if ('featured' === $bpg_variant) {
     <a class="bpg-card__media<?php echo has_post_thumbnail() ? '' : ' bpg-card__media--empty'; ?>" href="<?php echo esc_url($bpg_permalink); ?>" tabindex="-1" aria-hidden="true">
         <?php
         if (has_post_thumbnail()) {
-            the_post_thumbnail(
-                $bpg_image_size,
-                array(
-                    'loading' => 'lazy',
-                    'decoding' => 'async',
-                    'alt' => esc_attr($bpg_title),
-                )
+            $bpg_image_attr = array(
+                'loading' => $bpg_eager ? 'eager' : 'lazy',
+                'decoding' => 'async',
+                'alt' => esc_attr($bpg_title),
             );
+            if ($bpg_eager) {
+                $bpg_image_attr['fetchpriority'] = 'high';
+            }
+            the_post_thumbnail($bpg_image_size, $bpg_image_attr);
         }
         ?>
     </a>

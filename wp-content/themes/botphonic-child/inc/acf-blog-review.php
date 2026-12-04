@@ -152,6 +152,14 @@ function botphonic_blog_review_schema($data)
 		'name' => $reviewer['name'],
 		'url' => $reviewer['url'],
 	);
+	// Same @id as the reviewer's Person node elsewhere in the graph (Yoast
+	// author node or the leadership nodes), so it resolves to one person.
+	if (function_exists('botphonic_user_schema_id')) {
+		$person_id = botphonic_user_schema_id($reviewer['id']);
+		if ('' !== $person_id) {
+			$person = array('@type' => 'Person', '@id' => $person_id) + $person;
+		}
+	}
 	if ('' !== $reviewer['role']) {
 		$person['jobTitle'] = $reviewer['role'];
 	}

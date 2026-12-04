@@ -25,11 +25,123 @@ function my_enqueue_admin()
 	$font_deps = array();
 
 	if (defined('BOTPHONIC_FONT_HANDLE') && defined('BOTPHONIC_FONT_SRC')) {
-		wp_enqueue_style(BOTPHONIC_FONT_HANDLE, BOTPHONIC_FONT_SRC, array(), null);
+		wp_enqueue_style(BOTPHONIC_FONT_HANDLE, BOTPHONIC_FONT_SRC, array(), botphonic_child_asset_ver('/assets/css/fonts.css'));
 		$font_deps[] = BOTPHONIC_FONT_HANDLE;
 	}
 	wp_enqueue_style('my-admin-theme', get_stylesheet_directory_uri() . '/assets/css/admin-style.css', $font_deps, botphonic_child_asset_ver('/assets/css/admin-style.css'));
 	wp_enqueue_script('admin-script', get_stylesheet_directory_uri() . '/assets/js/admin-script.js', ['wp-data'], botphonic_child_asset_ver('/assets/js/admin-script.js'), true);
+}
+
+/*
+ * jQuery Migrate only restores APIs that jQuery 3 removed, and no front-end
+ * script on the site uses them, so the front end skips that blocking request.
+ * Admin screens and the Elementor preview keep it.
+ */
+add_action('wp_default_scripts', 'botphonic_front_end_without_jquery_migrate');
+function botphonic_front_end_without_jquery_migrate($scripts)
+{
+	if (is_admin() || isset($_GET['elementor-preview']) || empty($scripts->registered['jquery'])) {
+		return;
+	}
+
+	$jquery = $scripts->registered['jquery'];
+	$jquery->deps = array_values(array_diff((array) $jquery->deps, array('jquery-migrate')));
+}
+
+/*
+ * Cookie Notice starts its banner on window load, so its script doesn't need
+ * to block rendering. The inline cnArgs settings still print before it.
+ * Priority 20: the plugin enqueues the script at 10.
+ */
+add_action('wp_enqueue_scripts', 'botphonic_defer_cookie_notice', 20);
+function botphonic_defer_cookie_notice()
+{
+	if (wp_script_is('cookie-notice-front', 'registered')) {
+		wp_script_add_data('cookie-notice-front', 'strategy', 'defer');
+	}
+}
+
+/*
+ * Contact Form 7 (and CF7 Redirect, which follows it) load their CSS and JS
+ * on every page. Load them only where a form renders: post content or
+ * Elementor data with a CF7 shortcode, the theme templates that print a form,
+ * and the integration pages. If a form renders anywhere else, the
+ * do_shortcode_tag fallback enqueues the assets late (CSS then prints in the
+ * footer) so the form still works.
+ */
+if (!function_exists('botphonic_request_has_cf7_form')) {
+	function botphonic_request_has_cf7_form()
+	{
+		static $has_form = null;
+
+		if (null !== $has_form) {
+			return $has_form;
+		}
+
+		if (isset($_GET['elementor-preview'])) {
+			return $has_form = true;
+		}
+
+		// Theme templates that call do_shortcode('[contact-form-7 …]').
+		$form_templates = array('temp-contact.php', 'temp-cold-mail.php', 'temp-usa.php', 'temp-white-label-email.php');
+		$templates = array();
+		if (is_singular()) {
+			$templates[] = wp_basename((string) get_page_template_slug(get_queried_object_id()));
+		}
+		if (!empty($GLOBALS['template']) && is_string($GLOBALS['template'])) {
+			$templates[] = wp_basename($GLOBALS['template']);
+		}
+		if (array_intersect($templates, $form_templates)) {
+			return $has_form = true;
+		}
+
+		// Integration pages print the sign-up form in the hero.
+		if (function_exists('botphonic_integration_active_key') && '' !== botphonic_integration_active_key()) {
+			return $has_form = true;
+		}
+
+		$has_form = false;
+		$post = is_singular() ? get_queried_object() : null;
+		if ($post instanceof WP_Post) {
+			$sources = array((string) $post->post_content, (string) get_post_meta($post->ID, '_elementor_data', true));
+			foreach ($sources as $source) {
+				if (false !== strpos($source, '[contact-form') || false !== strpos($source, 'contact-form-7') || false !== strpos($source, 'wpcf7')) {
+					$has_form = true;
+					break;
+				}
+			}
+		}
+
+		return $has_form;
+	}
+}
+
+add_filter('wpcf7_load_js', 'botphonic_cf7_load_assets');
+add_filter('wpcf7_load_css', 'botphonic_cf7_load_assets');
+function botphonic_cf7_load_assets($load)
+{
+	if (!$load || is_admin()) {
+		return $load;
+	}
+
+	return botphonic_request_has_cf7_form() ? $load : false;
+}
+
+add_filter('do_shortcode_tag', 'botphonic_cf7_late_assets', 10, 2);
+function botphonic_cf7_late_assets($output, $tag)
+{
+	if (('contact-form-7' !== $tag && 'contact-form' !== $tag) || is_admin()) {
+		return $output;
+	}
+
+	if (function_exists('wpcf7_enqueue_scripts') && !wp_script_is('contact-form-7')) {
+		wpcf7_enqueue_scripts();
+	}
+	if (function_exists('wpcf7_enqueue_styles') && !wp_style_is('contact-form-7')) {
+		wpcf7_enqueue_styles();
+	}
+
+	return $output;
 }
 
 add_filter('style_loader_src', 'apply_global_asset_version', 9999, 2);
@@ -64,8 +176,9 @@ function enqueue_child_theme_style()
 	wp_enqueue_script('botphonic-utm', get_stylesheet_directory_uri() . '/assets/js/utm.js', [], botphonic_child_asset_ver('/assets/js/utm.js'), true);
 	wp_enqueue_script('custom', get_stylesheet_directory_uri() . '/assets/js/custom.js', [], botphonic_child_asset_ver('/assets/js/custom.js'), true);
 
-	wp_register_style('swiper-css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css');
-	wp_register_script('swiper-js', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', [], '1', true);
+	// Swiper 11.2.10, self-hosted (was the jsDelivr swiper@11 range).
+	wp_register_style('swiper-css', get_stylesheet_directory_uri() . '/assets/vendor/swiper/swiper-bundle.min.css', [], '11.2.10');
+	wp_register_script('swiper-js', get_stylesheet_directory_uri() . '/assets/vendor/swiper/swiper-bundle.min.js', [], '11.2.10', true);
 
 	wp_register_style('intl-tel', 'https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.3/build/css/intlTelInput.css', [], '19.5.3');
 	wp_register_script('intl-tel', 'https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.3/build/js/intlTelInput.min.js', ['jquery'], '19.5.3', true);

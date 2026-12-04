@@ -349,7 +349,7 @@
 		<?php endforeach; ?>
 	</div>
 	<div class="text-center mt-4">
-		<a href="https://botphonic.ai/ai-voice-agents/" class="theme-btn button">Explore All Templates →</a>
+		<a href="https://botphonic.ai/product/voice-agent-templates/" class="theme-btn button">Explore All Templates →</a>
 	</div>
 </section>
 <?php echo do_shortcode('[usa_cta title="Plug Into a Growing Marketplace of Sales-Ready Integrations" subtitle="Discover verified tools, data providers, and workflows that connect seamlessly with Botphonic so you can launch smarter campaigns, faster."]'); ?>

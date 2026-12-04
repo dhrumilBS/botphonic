@@ -213,7 +213,7 @@ $story_body = trim(apply_filters('the_content', get_the_content()));
 								<li>Syncs with Salesforce, HubSpot &amp; Zoho</li>
 							</ul>
 							<a class="bpg-btn bpg-btn--coral" href="https://app.botphonic.ai/register" rel="noopener">Start free trial</a>
-							<p class="bpg-side-cta__note">No seat licences. Cancel anytime.</p>
+							<p class="bpg-side-cta__note">No seat licenses. Cancel anytime.</p>
 						</div>
 
 					</div>
@@ -373,7 +373,7 @@ $story_body = trim(apply_filters('the_content', get_the_content()));
 						</div>
 						<ul class="bpg-endcta__proof">
 							<li>14-day free trial</li>
-							<li>No seat licences</li>
+							<li>No seat licenses</li>
 							<li>HIPAA &amp; PCI&nbsp;DSS ready</li>
 						</ul>
 					</section>

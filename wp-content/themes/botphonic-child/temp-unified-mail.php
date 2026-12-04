@@ -109,7 +109,7 @@ $features = [
 	<div class="container position-relative">
 		<div class="section-header mx-auto col-lg-8 text-center mb-3 mb-lg-5 ">
 			<span class="section-eyebrow">Integrations</span>
-			<h2 class="display-5 fw-bold text-white mb-4"> Works with your <span class="text-gradient">favourite tools</span></h2>
+			<h2 class="display-5 fw-bold text-white mb-4"> Works with your <span class="text-gradient">favorite tools</span></h2>
 			<p class="lead text-white opacity-85 mb-4 "> Connect all your email accounts, CRMs, and communication platforms in one place. Seamlessly sync data with 50+ integrations and keep your workflow unified without switching between apps </p>
 		</div>
 

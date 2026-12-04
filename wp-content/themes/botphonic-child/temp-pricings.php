@@ -1269,7 +1269,7 @@ get_header();
 						</li>
 					<?php endforeach; ?>
 			</ul>
-			<p class="bpp-fine">Costs vary by market and provider. See the full <a class="bpp-link" href="https://botphonic.ai/ai-answering-service/">AI answering service</a> and <a class="bpp-link" href="https://botphonic.ai/ai-receptionist/">AI receptionist</a> breakdowns.</p>
+			<p class="bpp-fine">Costs vary by market and provider. See the full <a class="bpp-link" href="https://botphonic.ai/solution/ai-answering-service/">AI answering service</a> and <a class="bpp-link" href="https://botphonic.ai/solution/ai-receptionist/">AI receptionist</a> breakdowns.</p>
 		</div>
 	</section>
 	<section class="bpp-sec bpp-sec--tint" id="compare" aria-labelledby="bpp-h-matrix">

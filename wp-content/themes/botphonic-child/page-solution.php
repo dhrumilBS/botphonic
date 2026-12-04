@@ -31,7 +31,7 @@ $bphub_page = botphonic_hub_boot(
 			'proof' => array(
 				array('5.0', 'on G2'),
 				array('4.8', 'on Capterra'),
-				array('500+', 'businesses'),
+				array(botphonic_customer_count(), 'businesses'),
 				array('24/7', 'answering'),
 			),
 		),

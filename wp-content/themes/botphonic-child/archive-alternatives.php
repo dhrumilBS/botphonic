@@ -99,6 +99,28 @@ $alt_feature_first = (1 === $alt_paged && $alt_total > 2);
 				</div>
 				<?php endif; ?>
 
+				<?php
+				// Older comparisons published as blog posts, linked from page 1.
+				$alt_legacy = (1 === $alt_paged && function_exists('botphonic_alt_legacy_posts')) ? botphonic_alt_legacy_posts() : array();
+				if ($alt_legacy) :
+				?>
+				<section class="bpg-related bpg-alt-legacy" aria-labelledby="bpg-alt-legacy-title">
+					<div class="bpg-sec-head">
+						<h2 class="bpg-sec-head__title" id="bpg-alt-legacy-title"><?php esc_html_e('More comparison guides', 'botphonic'); ?></h2>
+					</div>
+					<div class="bpg-grid">
+						<?php
+						global $post;
+						foreach ($alt_legacy as $post) :
+							setup_postdata($post);
+							get_template_part('loop-templates/content', 'bpgcard', array('eager' => false));
+						endforeach;
+						wp_reset_postdata();
+						?>
+					</div>
+				</section>
+				<?php endif; ?>
+
 				<?php else : ?>
 
 				<div class="bpg-empty">

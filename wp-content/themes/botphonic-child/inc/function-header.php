@@ -132,8 +132,8 @@ function botphonic_header_nav()
 					'links' => array(
 						array('title' => 'Retell AI alternatives', 'url' => home_url('/blog/retell-ai-alternative/')),
 						array('title' => 'Vapi alternatives', 'url' => home_url('/blog/vapi-alternative/')),
-						array('title' => 'Bland AI alternatives', 'url' => home_url('/blog/bland-ai-alternative/')),
-						array('title' => 'Synthflow alternatives', 'url' => home_url('/blog/synthflow-alternative/')),
+						array('title' => 'Bland AI alternatives', 'url' => home_url('/alternatives/bland-ai/')),
+						array('title' => 'Synthflow alternatives', 'url' => home_url('/alternatives/synthflow/')),
 					),
 					'more'  => array('title' => 'All comparisons', 'url' => home_url('/alternatives/')),
 				),

@@ -27,6 +27,35 @@ function botphonic_is_alt_view()
 	return botphonic_is_alt_single_view() || botphonic_is_alt_archive_view();
 }
 
+/**
+ * Comparison guides published as blog posts (category "alternative") before
+ * the Alternatives post type existed. Page 1 of the Alternatives archive
+ * lists them, and its ItemList schema includes them, so every comparison is
+ * linked from the hub.
+ *
+ * @return WP_Post[]
+ */
+function botphonic_alt_legacy_posts()
+{
+	static $posts = null;
+
+	if (null === $posts) {
+		$posts = get_posts(
+			array(
+				'post_type' => 'post',
+				'post_status' => 'publish',
+				'category_name' => 'alternative',
+				'posts_per_page' => 30,
+				'orderby' => 'date',
+				'order' => 'DESC',
+				'no_found_rows' => true,
+			)
+		);
+	}
+
+	return $posts;
+}
+
 function botphonic_alt_body_class($classes)
 {
 	if (botphonic_is_alt_view()) {
@@ -609,7 +638,7 @@ function botphonic_alt_toc(array $data)
 	if (!empty($data['method'])) {
 		$items[] = array(
 			'id' => 'bpg-alt-method',
-			'label' => '' !== $data['method_title'] ? $data['method_title'] : __('How we analyse', 'botphonic'),
+			'label' => '' !== $data['method_title'] ? $data['method_title'] : __('How we analyze', 'botphonic'),
 			'level' => 2,
 		);
 	}

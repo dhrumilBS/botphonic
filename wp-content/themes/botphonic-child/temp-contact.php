@@ -76,7 +76,7 @@ $bp_contact_stats = array(
 $bp_contact_enterprise = array(
 	'Custom concurrency so callers never queue at peak',
 	'SIP trunking into Twilio, Telnyx, Plivo or your own telephony',
-	'HIPAA-ready, PCI DSS payments and SOC 2 controls',
+	'HIPAA-ready, PCI DSS payments and SOC 2 Type II ready controls',
 	'Volume pricing and a dedicated voice-AI engineer',
 );
 
@@ -113,7 +113,7 @@ get_header();
 					<div class="bct-stack bct-stack--lg">
 						<p class="bct-kicker bct-kicker--dark">Contact Botphonic</p>
 						<h1 id="hero-title">Talk to our team about your calls</h1>
-						<p class="bct-hero__lede">Tell us how your business handles calls today, and we’ll show you how a Botphonic AI voice agent would answer, book and follow up on them. Send the form for a free, personalised demo, or reach us directly below.</p>
+						<p class="bct-hero__lede">Tell us how your business handles calls today, and we’ll show you how a Botphonic AI voice agent would answer, book and follow up on them. Send the form for a free, personalized demo, or reach us directly below.</p>
 
 						<ul class="bct-promises" aria-label="What you get from a demo">
 							<?php foreach ($bp_contact_promises as $bp_contact_promise) : ?>
@@ -135,7 +135,7 @@ get_header();
 						<ul class="bct-proof" aria-label="Botphonic ratings and customer count">
 							<li><span class="bct-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on G2</li>
 							<li><strong>4.8</strong> on Capterra</li>
-							<li><strong>500+</strong> businesses</li>
+							<li><strong><?php echo esc_html(botphonic_customer_count()); ?></strong> businesses</li>
 						</ul>
 					</div>
 

@@ -15,7 +15,7 @@ $bp_about_register = 'https://app.botphonic.ai/register/';
 $bp_about_demo = 'https://calendly.com/contact-botphonic/product-discovery';
 
 $bp_about_stats = array(
-	array('value' => '500+', 'label' => 'businesses trust Botphonic with their calls'),
+	array('value' => botphonic_customer_count(), 'label' => 'businesses trust Botphonic with their calls'),
 	array('value' => '<300 ms', 'label' => 'response time, so it feels like a real conversation'),
 	array('value' => '50+', 'label' => 'languages, with mid-call switching'),
 	array('value' => '99.99%', 'label' => 'platform uptime'),
@@ -42,7 +42,7 @@ $bp_about_pains = array(
 $bp_about_values = array(
 	array('title' => 'Answer first, always', 'text' => 'A caller who waits is a caller who leaves. Speed is the first thing we engineer for, which is why our agents respond in under 300 ms.'),
 	array('title' => 'AI for the routine, people for the moments that matter', 'text' => 'Our agents support your team rather than replace it. Frustrated, urgent or complex callers reach a person, with the full context of the call.'),
-	array('title' => 'Trust is earned on every call', 'text' => 'Every conversation is recorded, transcribed and summarised, with compliance controls for healthcare, payments and outbound calling, so you always know what happened.'),
+	array('title' => 'Trust is earned on every call', 'text' => 'Every conversation is recorded, transcribed and summarized, with compliance controls for healthcare, payments and outbound calling, so you always know what happened.'),
 );
 
 $bp_about_leaders = array(
@@ -68,7 +68,7 @@ $bp_about_milestones = array(
 	array('when' => 'Before Botphonic', 'title' => '13 years building software', 'text' => '1,000+ projects for businesses in 25 countries at Bigscal.'),
 	array('when' => '2025', 'title' => 'Botphonic founded', 'text' => 'An AI agent that does the work on the call, not just answers it.'),
 	array('when' => 'Engineering', 'title' => '~300 ms response time', 'text' => 'Conversations flow without long pauses or talking over callers.'),
-	array('when' => 'Today', 'title' => '500+ businesses', 'text' => 'Across healthcare, real estate, finance, contact centers and agencies.'),
+	array('when' => 'Today', 'title' => botphonic_customer_count() . ' businesses', 'text' => 'Across healthcare, real estate, finance, contact centers and agencies.'),
 );
 
 $bp_about_differences = array(
@@ -100,7 +100,7 @@ $bp_about_differences = array(
 	array(
 		'icon' => '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',
 		'title' => 'Honest, per-minute pricing',
-		'text' => 'Plans from $12 a month, or pay as you go from a $75 wallet at $0.13 per talk minute. Unlimited AI agents and all 50+ languages included, with no seat licences.',
+		'text' => 'Plans from $12 a month, or pay as you go from a $75 wallet at $0.13 per talk minute. Unlimited AI agents and all 50+ languages included, with no seat licenses.',
 	),
 );
 
@@ -229,7 +229,7 @@ get_header();
 						<ul class="bau-proof" aria-label="Botphonic ratings and customer count">
 							<li><span class="bau-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on G2</li>
 							<li><strong>4.8</strong> on Capterra</li>
-							<li><strong>500+</strong> businesses</li>
+							<li><strong><?php echo esc_html(botphonic_customer_count()); ?></strong> businesses</li>
 						</ul>
 					</div>
 
@@ -277,7 +277,7 @@ get_header();
 						<blockquote>“‘We need an AI agent to answer our calls’ is not a complete requirement.”</blockquote>
 						<figcaption><strong>Bharat Godhani</strong>, Founder &amp; CEO</figcaption>
 					</figure>
-					<p>Today, with CTO Tosif Saiyad leading engineering, Botphonic handles real phone work for 500+ businesses, from patient scheduling to lead qualification, while their people focus on the conversations that truly need a human.</p>
+					<p>Today, with CTO Tosif Saiyad leading engineering, Botphonic handles real phone work for <?php echo esc_html(botphonic_customer_count()); ?> businesses, from patient scheduling to lead qualification, while their people focus on the conversations that truly need a human.</p>
 				</div>
 
 				<aside class="bau-facts" aria-labelledby="facts-title" data-bau-reveal>
@@ -287,7 +287,7 @@ get_header();
 						<div><dt>Founder &amp; CEO</dt><dd>Bharat Godhani</dd></div>
 						<div><dt>CTO</dt><dd>Tosif Saiyad</dd></div>
 						<div><dt>What we build</dt><dd>AI voice agents for inbound and outbound business calls</dd></div>
-						<div><dt>Customers</dt><dd>500+ businesses</dd></div>
+						<div><dt>Customers</dt><dd><?php echo esc_html(botphonic_customer_count()); ?> businesses</dd></div>
 						<div><dt>Languages</dt><dd>50+, with mid-call switching</dd></div>
 						<div><dt>Rated</dt><dd>5.0 on G2 · 4.8 on Capterra</dd></div>
 					</dl>

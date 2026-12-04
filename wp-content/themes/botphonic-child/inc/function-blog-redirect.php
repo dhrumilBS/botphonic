@@ -28,6 +28,11 @@ function botphonic_legacy_page_redirects()
 {
 	return array(
 		'pricings-plans' => 'pricing',
+		// Comparison posts rebuilt as Alternatives entries.
+		'synthflow-alternative' => 'alternatives/synthflow',
+		'bland-ai-alternative' => 'alternatives/bland-ai',
+		'blog/synthflow-alternative' => 'alternatives/synthflow',
+		'blog/bland-ai-alternative' => 'alternatives/bland-ai',
 	);
 }
 

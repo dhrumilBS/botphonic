@@ -57,7 +57,7 @@ get_header();
 		<!-- ================= TRUST STRIP ================= -->
 		<section class="strip" aria-labelledby="h-trust">
 			<div class="wrap">
-				<h2 id="h-trust">Trusted by 500+ businesses</h2>
+				<h2 id="h-trust">Trusted by <?php echo esc_html(botphonic_customer_count()); ?> businesses</h2>
 				<div class="logo-marquee" data-logo-marquee data-speed="55">
 					<ul class="logos">
 						<li><img src="https://botphonic.ai/wp-content/uploads/2026/09/client-logo-Healthray.svg" alt="Healthray" width="140" height="34" loading="lazy"></li>
@@ -122,7 +122,7 @@ get_header();
 								<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
 							</svg>
 						</div>
-						<h3><a class="link" href="https://botphonic.ai/product/ai-answering-service/">AI answering service</a></h3>
+						<h3><a class="link" href="https://botphonic.ai/solution/ai-answering-service/">AI answering service</a></h3>
 						<p>Every inbound call answered on the first ring, 24/7, in the caller's language. No hold music, no voicemail, no missed leads after hours.</p>
 						<ul>
 							<li>Many calls at once, no busy signal</li>
@@ -137,7 +137,7 @@ get_header();
 								<path d="M8 3v4M16 3v4M3 10h18M8 15h3" />
 							</svg>
 						</div>
-						<h3><a class="link" href="https://botphonic.ai/product/ai-receptionist/">AI receptionist</a></h3>
+						<h3><a class="link" href="https://botphonic.ai/solution/ai-receptionist/">AI receptionist</a></h3>
 						<p>Checks live availability, books, reschedules and confirms appointments, then updates the record in your CRM or practice software.</p>
 						<ul>
 							<li>Google Calendar, Outlook, Calendly</li>
@@ -167,7 +167,7 @@ get_header();
 								<path d="M8 20h8M12 16v4M7 9h4M7 12h7" />
 							</svg>
 						</div>
-						<h3><a class="link" href="https://botphonic.ai/product/ai-call-center/">AI call center software</a></h3>
+						<h3><a class="link" href="https://botphonic.ai/solution/ai-call-center/">AI call center software</a></h3>
 						<p>Replace or extend a staffed call center. SIP trunking into your telephony, custom workflows, analytics and human handoff in one dashboard.</p>
 						<ul>
 							<li>Twilio, Telnyx, Plivo or your own SIP</li>
@@ -285,7 +285,7 @@ get_header();
 								<svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
 									<path d="M4 10.5l4 4 8-9" />
 								</svg>
-								<div><b>Conversion prediction</b><span>Flags which conversations are likely to close based on buyer behaviour on the call.</span></div>
+								<div><b>Conversion prediction</b><span>Flags which conversations are likely to close based on buyer behavior on the call.</span></div>
 							</li>
 							<li>
 								<svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -383,7 +383,7 @@ get_header();
 								<svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
 									<path d="M4 10.5l4 4 8-9" />
 								</svg>
-								<div><b>Personalised follow-up</b><span>Emails written from the actual conversation, not a template.</span></div>
+								<div><b>Personalized follow-up</b><span>Emails written from the actual conversation, not a template.</span></div>
 							</li>
 							<li>
 								<svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -809,7 +809,7 @@ get_header();
 				</div>
 				<ul class="comp-badges" aria-label="Security and compliance badges">
 					<li><img src="https://botphonic.ai/wp-content/uploads/2026/01/soc2.webp" alt="SOC 2 Type II ready" width="120" height="64" loading="lazy"></li>
-					<li><img src="https://botphonic.ai/wp-content/uploads/2026/01/Hipaa.webp" alt="HIPAA aligned" width="120" height="64" loading="lazy"></li>
+					<li><img src="https://botphonic.ai/wp-content/uploads/2026/01/Hipaa.webp" alt="HIPAA-ready" width="120" height="64" loading="lazy"></li>
 					<li><img src="https://botphonic.ai/wp-content/uploads/2026/04/GDPR.webp" alt="GDPR aligned" width="120" height="64" loading="lazy"></li>
 				</ul>
 				<ul class="comp">
@@ -1054,7 +1054,7 @@ get_header();
 				<div class="price">
 					<div>
 						<h2 id="h-price" style="margin-bottom:14px">Pay for talk time, not seats</h2>
-						<p class="lede">No per-agent licences, no minimum call volume, no setup fee. Scale from one line to a full call center on the same platform.</p>
+						<p class="lede">No per-agent licenses, no minimum call volume, no setup fee. Scale from one line to a full call center on the same platform.</p>
 						<div class="cta-row" style="margin-top:26px;margin-bottom:0">
 							<a class="bp-btn bp-btn--ink" href="https://app.botphonic.ai/register/">Start free trial</a>
 							<a class="bp-btn bp-btn--ghost" href="https://botphonic.ai/pricing/">See all plans</a>
@@ -1099,7 +1099,7 @@ get_header();
 				</div>
 				<ul class="alts">
 					<li>
-						<a href="https://botphonic.ai/blog/synthflow-alternative/">Botphonic vs Synthflow</a>
+						<a href="https://botphonic.ai/alternatives/synthflow/">Botphonic vs Synthflow</a>
 					</li>
 					<li>
 						<a href="https://botphonic.ai/blog/retell-ai-alternative/">Botphonic vs Retell AI</a>
@@ -1108,7 +1108,7 @@ get_header();
 						<a href="https://botphonic.ai/blog/vapi-alternative/">Botphonic vs Vapi</a>
 					</li>
 					<li>
-						<a href="https://botphonic.ai/blog/bland-ai-alternative/">Botphonic vs Bland AI</a>
+						<a href="https://botphonic.ai/alternatives/bland-ai/">Botphonic vs Bland AI</a>
 					</li>
 					<li>
 						<a href="https://botphonic.ai/blog/voiceflow-alternative/">Botphonic vs Voiceflow</a>
@@ -1156,11 +1156,11 @@ get_header();
 					),
 					array(
 						'question' => 'Is Botphonic HIPAA and PCI DSS compliant?',
-						'answer' => 'Botphonic is built for regulated calls: HIPAA-ready workflows for healthcare, PCI DSS-compliant payment capture, GDPR-aligned data handling, SOC 2 controls, continuous penetration testing, encryption in transit and at rest, and role-based access to recordings and transcripts.',
+						'answer' => 'Botphonic is built for regulated calls: HIPAA-ready workflows for healthcare, PCI DSS-compliant payment capture, GDPR-aligned data handling, SOC 2 Type II ready controls, continuous penetration testing, encryption in transit and at rest, and role-based access to recordings and transcripts.',
 					),
 					array(
 						'question' => 'How much does an AI call center cost?',
-						'answer' => 'Botphonic is priced per minute of talk time, from $0.12 per minute depending on volume, with no seat licences and no minimum call volume. Every plan starts with a 14-day free trial.',
+						'answer' => 'Botphonic is priced per minute of talk time, from $0.12 per minute depending on volume, with no seat licenses and no minimum call volume. Every plan starts with a 14-day free trial.',
 					),
 				);
 

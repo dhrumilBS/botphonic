@@ -32,7 +32,7 @@ $bphub_page = botphonic_hub_boot(
 			'title' => 'AI voice agents built for the way your industry takes calls',
 			'lede' => 'Botphonic answers, books and follows up on calls for {count} industries, from clinics and dealerships to contact centers. Pick yours to see what the agent handles on a real call and which rules it works within.',
 			'proof' => array(
-				array('500+', 'businesses'),
+				array(botphonic_customer_count(), 'businesses'),
 				array('50+', 'languages'),
 				array('<300 ms', 'response time'),
 				array('24/7', 'answering'),
@@ -62,7 +62,7 @@ $bphub_page = botphonic_hub_boot(
 			'home-services' => array('group' => 'service', 'icon' => 'wrench', 'line' => 'Book jobs while your crew is on site.', 'tasks' => array('Answers 24/7', 'Books jobs instantly', 'Routes to the right technician')),
 			'car-dealerships' => array('group' => 'sales', 'icon' => 'car', 'line' => 'Turn every inquiry into a showroom visit.', 'tasks' => array('Handles sales inquiries', 'Schedules test drives', 'Follows up with customers')),
 			'solar' => array('group' => 'sales', 'icon' => 'sun', 'line' => 'Qualify homeowners while interest is high.', 'tasks' => array('Qualifies leads', 'Schedules site visits', 'Calculates ROI on the call')),
-			'travel-and-hospitality' => array('group' => 'service', 'icon' => 'plane', 'line' => 'Guest calls answered in their language.', 'tasks' => array('Handles bookings', 'Manages cancellations', '20+ languages')),
+			'travel-and-hospitality' => array('group' => 'service', 'icon' => 'plane', 'line' => 'Guest calls answered in their language.', 'tasks' => array('Handles bookings', 'Manages cancellations', '50+ languages')),
 			'education' => array('group' => 'health', 'icon' => 'cap', 'line' => 'Take admin calls off your staff’s desks.', 'tasks' => array('Answers school calls', 'Counsels students', 'FERPA-ready')),
 			'recruitment' => array('group' => 'sales', 'icon' => 'users', 'line' => 'Screen candidates without the phone tag.', 'tasks' => array('Screens candidates', 'Books interviews', 'Cuts hiring time')),
 			'agency' => array('group' => 'sales', 'icon' => 'briefcase', 'line' => 'Offer AI calling to every client you serve.', 'tasks' => array('Books discovery calls', 'Qualifies leads', 'Handles client inquiries')),
@@ -115,7 +115,7 @@ $bphub_page = botphonic_hub_boot(
 		'faqs' => array(
 			array(
 				'question' => 'Which industries use Botphonic AI voice agents?',
-				'answer' => 'More than 500 businesses use Botphonic, including healthcare practices and hospitals, real estate teams, lenders, insurers, contact centers and agencies. Each card above links to a page that shows the calls the agent handles in that industry.',
+				'answer' => 'More than ' . number_format_i18n(BOTPHONIC_CUSTOMER_COUNT) . ' businesses use Botphonic, including healthcare practices and hospitals, real estate teams, lenders, insurers, contact centers and agencies. Each card above links to a page that shows the calls the agent handles in that industry.',
 			),
 			array(
 				'question' => 'Is Botphonic HIPAA compliant for healthcare calls?',

@@ -45,14 +45,14 @@
 					<circle cx="12" cy="12" r="10" />
 					<path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
 					</svg> </div>
-				<div class="trust-stat-text"> <strong>Enterprise Security</strong> <span>SOC 2 & GDPR compliant</span> </div>
+				<div class="trust-stat-text"> <strong>Enterprise Security</strong> <span>SOC 2 Type II ready, GDPR aligned</span> </div>
 			</div>
 			<div class="trust-stat">
 				<div class="trust-stat-icon"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 					<rect x="3" y="11" width="18" height="11" rx="2" />
 					<path d="M7 11V7a5 5 0 0110 0v4" />
 					</svg> </div>
-				<div class="trust-stat-text"> <strong>Real-Time Processing</strong> <span>Sub-200ms latency</span> </div>
+				<div class="trust-stat-text"> <strong>Real-Time Processing</strong> <span>Under 300 ms latency</span> </div>
 			</div>
 			<div class="trust-stat">
 				<div class="trust-stat-icon"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

@@ -153,7 +153,7 @@ $posts_page_id = (int) get_option('page_for_posts');
 								<li>Syncs with Salesforce, HubSpot &amp; Zoho</li>
 							</ul>
 							<a class="bpg-btn bpg-btn--coral" href="https://app.botphonic.ai/register" rel="noopener">Start free trial</a>
-							<p class="bpg-side-cta__note">No seat licences. Cancel anytime.</p>
+							<p class="bpg-side-cta__note">No seat licenses. Cancel anytime.</p>
 						</div>
 
 					</div>
@@ -195,7 +195,7 @@ $posts_page_id = (int) get_option('page_for_posts');
 						</div>
 						<ul class="bpg-endcta__proof">
 							<li>14-day free trial</li>
-							<li>No seat licences</li>
+							<li>No seat licenses</li>
 							<li>HIPAA &amp; PCI&nbsp;DSS ready</li>
 						</ul>
 					</section>

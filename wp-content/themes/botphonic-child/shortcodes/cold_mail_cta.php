@@ -13,7 +13,7 @@ function botphonic_render_cold_mail_cta($atts)
 		[
 			'title'    => 'Turn Cold Emails Into <span class="text-gradient">Conversations</span>',
 			'text'     => '<p>Personalize smarter, send faster, and get more replies with Botphonic. Start building meaningful connections today.</p>',
-			'btn_text' => 'Sign Up for Free Trial!!',
+			'btn_text' => 'Start free trial',
 			'btn_link' => 'https://app.botphonic.ai/',
 		],
 		$atts
@@ -67,8 +67,8 @@ function botphonic_render_cold_mail_cta($atts)
 				<a class="theme-btn" href="<?= esc_url($a['btn_link']); ?>" id="cta-signup-btn" data-action="signup"><?= esc_html($a['btn_text']); ?></a>
 			</div>
 			<div class="cta-trust">
-				<span>No credit card required</span>
 				<span>Free 14-day trial</span>
+				<span>$1 card check, refunded in 48 hours</span>
 				<span>Setup in 5 minutes</span>
 			</div>
 		</div>

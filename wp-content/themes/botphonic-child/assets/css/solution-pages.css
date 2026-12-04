@@ -98,3 +98,14 @@
 	.bps-page *::before,
 	.bps-page *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+/* Related guides and customer stories (template-parts/solution-page.php) */
+.bps-related { padding: clamp(40px, 6vw, 72px) var(--bpg-gutter); border-top: 1px solid var(--bpg-line); background: var(--bpg-tint); }
+.bps-related__inner { max-width: var(--bpg-max); margin-inline: auto; }
+.bps-related__title { margin: 0 0 clamp(18px, 2.4vw, 26px); font-family: var(--heading-font); font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--bpg-ink); }
+.bps-related__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.bps-related__item { margin: 0; }
+.bps-related__link { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px 20px; border: 1px solid var(--bpg-line); border-radius: var(--bpg-r-md); background: var(--bpg-surface); box-shadow: var(--bpg-shadow-xs); color: var(--bpg-ink); text-decoration: none; transition: border-color var(--bpg-speed) var(--bpg-ease), box-shadow var(--bpg-speed) var(--bpg-ease), transform var(--bpg-speed) var(--bpg-ease); }
+.bps-related__link:hover,
+.bps-related__link:focus-visible { border-color: var(--bpg-accent-line); box-shadow: var(--bpg-shadow-sm); color: var(--bpg-ink); transform: translateY(-2px); }
+.bps-related__type { font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bpg-accent-2); }
+.bps-related__name { font-size: 16px; font-weight: 700; line-height: 1.4; text-wrap: pretty; }

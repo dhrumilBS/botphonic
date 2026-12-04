@@ -212,7 +212,7 @@ get_header();
 						<p>Start from a blank agent in Agent Studio, no code needed, or book a demo and we’ll help you shape one for your use case.</p>
 					</div>
 					<div class="bpv-actions">
-						<a class="bpv-btn bpv-btn--coral" href="<?php echo esc_url(home_url('/ai-agent-studio/')); ?>">Open Agent Studio<?php echo $bpv_icon('arrow', 16); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. 
+						<a class="bpv-btn bpv-btn--coral" href="<?php echo esc_url(home_url('/product/ai-agent-studio/')); ?>">Open Agent Studio<?php echo $bpv_icon('arrow', 16); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. 
 							?></a>
 						<a class="bpv-btn bpv-btn--ghost" href="<?php echo esc_url($bpv_demo); ?>">Book a demo</a>
 					</div>

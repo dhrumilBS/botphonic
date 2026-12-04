@@ -231,8 +231,11 @@ function botphonic_blog_share_links($post = null)
 /**
  * Related posts for the single template.
  *
- * Latest posts from the same primary category, falling back to the latest
- * posts overall so the section is never half-empty on a thin category.
+ * The posts published next to this one in its primary category, in the order
+ * newer, older, second newer, second older (wrapping at the ends). Every post
+ * is then linked from its neighbours, not only the newest few, and the pick
+ * is the same on every request. A thin category is topped up with the
+ * latest posts overall so the section is never half-empty.
  *
  * @param int|WP_Post|null $post  Optional. Defaults to the current post.
  * @param int              $limit Optional. How many posts to return.
@@ -247,29 +250,63 @@ function botphonic_blog_related_posts($post = null, $limit = 3)
 	}
 
 	$limit = max(1, (int) $limit);
-
-	$args = array(
+	$base = array(
 		'post_type' => 'post',
 		'post_status' => 'publish',
-		'posts_per_page' => $limit,
-		'post__not_in' => array($post->ID),
+		'fields' => 'ids',
 		'ignore_sticky_posts' => true,
 		'no_found_rows' => true,
-		'orderby' => 'date',
-		'order' => 'DESC',
+		'orderby' => array('date' => 'DESC', 'ID' => 'DESC'),
 	);
+	$ids = array();
 
 	$category = botphonic_blog_primary_category($post);
 
 	if ($category) {
-		$query = new WP_Query($args + array('cat' => (int) $category->term_id));
+		$siblings = array_map('intval', get_posts($base + array('cat' => (int) $category->term_id, 'posts_per_page' => 500)));
+		$count = count($siblings);
+		$current = array_search((int) $post->ID, $siblings, true);
 
-		if ($query->have_posts()) {
-			return $query;
+		if (false === $current) {
+			$ids = array_slice($siblings, 0, $limit);
+		} else {
+			// Offsets -1, +1, -2, +2 … in a newest-first list.
+			for ($step = 1; $step < $count && count($ids) < $limit; $step++) {
+				foreach (array(-$step, $step) as $offset) {
+					$candidate = $siblings[(($current + $offset) % $count + $count) % $count];
+					if ($candidate !== (int) $post->ID && !in_array($candidate, $ids, true) && count($ids) < $limit) {
+						$ids[] = $candidate;
+					}
+				}
+			}
 		}
 	}
 
-	$query = new WP_Query($args);
+	if (count($ids) < $limit) {
+		$fill = get_posts(
+			$base + array(
+				'post__not_in' => array_merge($ids, array((int) $post->ID)),
+				'posts_per_page' => $limit - count($ids),
+			)
+		);
+		$ids = array_merge($ids, array_map('intval', $fill));
+	}
+
+	if (!$ids) {
+		return null;
+	}
+
+	$query = new WP_Query(
+		array(
+			'post_type' => 'post',
+			'post_status' => 'publish',
+			'post__in' => $ids,
+			'orderby' => 'post__in',
+			'posts_per_page' => count($ids),
+			'ignore_sticky_posts' => true,
+			'no_found_rows' => true,
+		)
+	);
 
 	return $query->have_posts() ? $query : null;
 }
