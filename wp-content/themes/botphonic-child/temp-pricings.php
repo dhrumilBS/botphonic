@@ -712,7 +712,11 @@ $bp_faqs = array(
 	),
 	array(
 		'q' => 'Is there a free trial, and do I need a credit card?',
-		'a' => 'Every plan starts with a 14-day free trial that includes 20 free minutes. A card is required for a $1 verification charge, which is automatically refunded within 48 hours. No subscription charge is taken until day 15, and you can cancel any time before the trial ends.',
+		'a' => sprintf(
+			'Every plan starts with a 14-day free trial that includes 20 free minutes. A card is required for a %1$s verification charge (%2$s in INR), which is automatically refunded within 48 hours. No subscription charge is taken until day 15, and you can cancel any time before the trial ends.',
+			$bp_verify_charge['USD'],
+			$bp_verify_charge['INR']
+		),
 	),
 	array(
 		'q' => 'What is pay as you go and how is it different from a plan?',
