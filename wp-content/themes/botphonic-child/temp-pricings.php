@@ -38,7 +38,25 @@ $bp_notes = array(
 	'payg' => 'Prepaid credit, no subscription and no renewal. Top up whenever you need more minutes.',
 );
 
-$bp_foot_trial = '$1 verification charge, refunded within 48 hours.';
+/** Card verification charge, per currency. `%s` in the texts below is replaced with it. */
+$bp_verify_charge = array(
+	'USD' => '$1',
+	'INR' => '₹1',
+);
+
+/**
+ * Escape a text and swap its `%s` for the verification charge in the default
+ * currency, wrapped so pricing.js can switch it when the currency changes.
+ */
+$bp_verify = function ($text) use ($bp_verify_charge, $bp_default_currency) {
+	return str_replace(
+		'%s',
+		'<span data-bpp-verify>' . esc_html($bp_verify_charge[$bp_default_currency]) . '</span>',
+		esc_html($text)
+	);
+};
+
+$bp_foot_trial = '%s verification charge, refunded within 48 hours.';
 $bp_foot_enterprise = 'White-label and reseller terms available for agencies.';
 $bp_foot_wallet = 'Credit does not expire. No monthly subscription charge.';
 
@@ -511,12 +529,12 @@ $bp_social_desc = sprintf(
 $bp_timeline = array(
 	array(
 		'when' => 'Today',
-		'what' => '$1 card verification',
-		'body' => 'A temporary $1 charge confirms your payment method is valid. No subscription charge is taken.',
+		'what' => '%s card verification',
+		'body' => 'A temporary %s charge confirms your payment method is valid. No subscription charge is taken.',
 	),
 	array(
 		'when' => 'Within 48 hours',
-		'what' => '$1 refunded',
+		'what' => '%s refunded',
 		'body' => 'The verification charge is returned automatically. Nothing else is billed.',
 	),
 	array(
@@ -761,7 +779,7 @@ add_filter('wpseo_twitter_description', function () use ($bp_social_desc) {
 
 add_action(
 	'wp_enqueue_scripts',
-	function () use ($bp_signup_url, $bp_contact_url, $bp_api_origin, $bp_default_view, $bp_default_currency, $bp_usd_inr_rate, $bp_addon_number, $bp_notes, $bp_plans, $bp_foot_trial, $bp_foot_enterprise, $bp_foot_wallet, $bp_matrix_skip, $bp_matrix_labels, $bp_matrix_order, $bp_matrix_absent) {
+	function () use ($bp_signup_url, $bp_contact_url, $bp_api_origin, $bp_default_view, $bp_default_currency, $bp_usd_inr_rate, $bp_addon_number, $bp_verify_charge, $bp_notes, $bp_plans, $bp_foot_trial, $bp_foot_enterprise, $bp_foot_wallet, $bp_matrix_skip, $bp_matrix_labels, $bp_matrix_order, $bp_matrix_absent) {
 		if (!wp_script_is('pricing', 'registered') && current_user_can('manage_options')) {
 			error_log('Botphonic: the "pricing" script handle is not registered. Check the priority of enqueue_child_theme_style() in inc/function-enqueue.php — this template must hook later than it.');
 		}
@@ -787,6 +805,7 @@ add_action(
 				'defaultCurrency' => $bp_default_currency,
 				'usdInrRate' => $bp_usd_inr_rate,
 				'addon' => $bp_addon_number,
+				'verifyCharge' => $bp_verify_charge,
 				'notes' => $bp_notes,
 				'descriptions' => $bp_descriptions,
 				'inherit' => $bp_inherit,
@@ -1145,10 +1164,10 @@ get_header();
 					'20 free minutes',
 					'No charge during the trial',
 					'Cancel any time',
-					'$1 card check, refunded in 48 h',
+					'%s card check, refunded in 48 h',
 				);
 				foreach ($bp_trial_pills as $bp_pill) {
-					echo '<li>' . bp_pricing_tick('bpp-tick') . esc_html($bp_pill) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+					echo '<li>' . bp_pricing_tick('bpp-tick') . $bp_verify($bp_pill) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG; $bp_verify escapes.
 				}
 				?>
 			</ul>
@@ -1213,7 +1232,7 @@ get_header();
 							<?php bp_pricing_bullets($bp_plan['features']); ?>
 
 							<p class="bpp-inherit"><?php echo esc_html($bp_plan['inherit']); ?></p>
-							<p class="bpp-foot"><?php echo esc_html($bp_plan['foot']); ?></p>
+							<p class="bpp-foot"><?php echo $bp_verify($bp_plan['foot']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></p>
 						</article>
 					<?php endforeach; ?>
 				</div>
@@ -1256,14 +1275,14 @@ get_header();
 		<div class="bpp-wrap">
 			<div class="bpp-head">
 				<h2 id="bpp-h-trial">What happens during your 14-day free trial</h2>
-				<p class="bpp-lede">No subscription charge until day 15. The only thing that touches your card before then is a $1 check that comes straight back.</p>
+				<p class="bpp-lede">No subscription charge until day 15. The only thing that touches your card before then is a <span data-bpp-verify><?php echo esc_html($bp_verify_charge[$bp_default_currency]); ?></span> check that comes straight back.</p>
 			</div>
 			<ol class="bpp-tl">
 				<?php foreach ($bp_timeline as $bp_step): ?>
 					<li>
 						<small><?php echo esc_html($bp_step['when']); ?></small>
-						<b><?php echo esc_html($bp_step['what']); ?></b>
-						<p><?php echo esc_html($bp_step['body']); ?></p>
+						<b><?php echo $bp_verify($bp_step['what']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></b>
+						<p><?php echo $bp_verify($bp_step['body']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>

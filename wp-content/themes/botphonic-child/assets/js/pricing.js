@@ -18,6 +18,7 @@
 	var DESC = CFG.descriptions || {};
 	var INHERIT = CFG.inherit || {};
 	var ADDON = CFG.addon || { USD: "$1.48", INR: "\u20B9300" };
+	var VERIFY = CFG.verifyCharge || { USD: "$1", INR: "\u20B91" };
 	var T = CFG.i18n || {};
 	var VIEWS = { monthly: 1, yearly: 1, payg: 1 };
 	var CURRENCIES = { USD: "$", INR: "\u20B9" };
@@ -198,7 +199,8 @@
 			'<p class="bpp-foot">' +
 			esc(isCustom
 				? t("footEnterprise", "White-label and reseller terms available for agencies.")
-				: t("footTrial", "$1 verification charge, refunded within 48 hours.")) +
+				: t("footTrial", "%s verification charge, refunded within 48 hours.")
+					.replace("%s", VERIFY[currency] || VERIFY.USD || "$1")) +
 			"</p>" +
 			"</article>"
 		);
@@ -561,6 +563,9 @@
 	function renderAddons() {
 		findAll("[data-bpp-addon]").forEach(function (node) {
 			node.textContent = ADDON[state.currency] || ADDON.USD || "";
+		});
+		findAll("[data-bpp-verify]").forEach(function (node) {
+			node.textContent = VERIFY[state.currency] || VERIFY.USD || "$1";
 		});
 	}
 
