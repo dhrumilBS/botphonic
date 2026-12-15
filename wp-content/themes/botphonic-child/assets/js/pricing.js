@@ -109,7 +109,7 @@
 		return line;
 	}
 
-	function featureLines(features) {
+	function featureLines(features, cycle) {
 		var cost = (features && features["Cost Structure"]) || {};
 		var core = (features && features["Core Capabilities"]) || {};
 		var actions = (features && features.Actions) || {};
@@ -118,7 +118,8 @@
 
 		var minutes = cost["Minutes Included"];
 		if (typeof minutes === "number") {
-			out.push("<b>" + minutes + " " + t("talkMinutes", "talk minutes") + "</b> " + t("perMonth", "per month"));
+			out.push("<b>" + minutes + " " + t("talkMinutes", "talk minutes") + "</b> " +
+				(cycle === "Yearly" ? t("perYear", "per year") : t("perMonth", "per month")));
 		} else if (minutes) {
 			out.push("<b>" + t("custom", "Custom") + "</b> " + t("minuteBundle", "minute bundle"));
 		}
@@ -192,7 +193,7 @@
 			(isCustom ? "" : ' target="_blank" rel="noopener"') + ">" +
 			esc(isCustom ? t("talkToSales", "Talk to sales") : t("startTrial", "Start 14-day free trial")) +
 			"</a>" +
-			"<ul>" + featureLines(plan.features).map(bullet).join("") + "</ul>" +
+			"<ul>" + featureLines(plan.features, cycle).map(bullet).join("") + "</ul>" +
 			'<p class="bpp-inherit">' + (INHERIT[plan.name] ? esc(INHERIT[plan.name]) : "&nbsp;") + "</p>" +
 			'<p class="bpp-foot">' +
 			esc(isCustom

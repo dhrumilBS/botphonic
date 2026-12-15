@@ -48,8 +48,9 @@ $bp_foot_wallet = 'Credit does not expire. No monthly subscription charge.';
  * the structured data and the meta descriptions are all derived from them.
  *
  * monthly/yearly: price per month in USD. null = custom (Enterprise).
+ * minutes: talk minutes included per month (the yearly plan includes 12x).
  * minutes / concurrent: integers. null = custom. The first two feature lines
- *   ("100 talk minutes per month", "5 concurrent calls") are generated from
+ *   ("1200 talk minutes per year", "5 concurrent calls") are generated from
  *   these, so do not repeat them in `features`.
  * features: limited inline markup (<b>) is allowed and filtered on output.
  */
@@ -119,11 +120,14 @@ $bp_plans = array(
 
 /* Generate the minutes + concurrency lines so they always match the numbers. */
 foreach ($bp_plans as $bp_i => $bp_plan) {
+	$bp_plans[$bp_i]['minutes_yearly'] = null === $bp_plan['minutes'] ? null : $bp_plan['minutes'] * 12;
 	array_unshift(
 		$bp_plans[$bp_i]['features'],
 		null === $bp_plan['minutes']
 			? '<b>Custom</b> minute bundle'
-			: '<b>' . number_format_i18n($bp_plan['minutes']) . ' talk minutes</b> per month',
+			: ('monthly' === $bp_default_view
+				? '<b>' . number_format_i18n($bp_plan['minutes']) . ' talk minutes</b> per month'
+				: '<b>' . number_format_i18n($bp_plans[$bp_i]['minutes_yearly']) . ' talk minutes</b> per year'),
 		null === $bp_plan['concurrent']
 			? '<b>Custom concurrent calls</b>'
 			: '<b>' . number_format_i18n($bp_plan['concurrent']) . ' concurrent calls</b>'
@@ -278,10 +282,11 @@ if (!function_exists('bp_pricing_feature_lines')) {
 	 * PHP copy of featureLines() in pricing.js, so the server-rendered cards
 	 * show exactly the lines the live cards show. Change both together.
 	 *
-	 * @param array $features The plan's `features` object from the API.
+	 * @param array  $features The plan's `features` object from the API.
+	 * @param string $cycle    'Yearly' when the plan's minutes are a yearly total.
 	 * @return string[]
 	 */
-	function bp_pricing_feature_lines($features)
+	function bp_pricing_feature_lines($features, $cycle = 'Monthly')
 	{
 		$features = is_array($features) ? $features : array();
 		$cost = isset($features['Cost Structure']) ? (array) $features['Cost Structure'] : array();
@@ -293,7 +298,7 @@ if (!function_exists('bp_pricing_feature_lines')) {
 
 		$minutes = isset($cost['Minutes Included']) ? $cost['Minutes Included'] : null;
 		if (is_int($minutes) || is_float($minutes)) {
-			$out[] = '<b>' . $minutes . ' talk minutes</b> per month';
+			$out[] = '<b>' . $minutes . ' talk minutes</b> ' . ('Yearly' === $cycle ? 'per year' : 'per month');
 		} elseif ($minutes) {
 			$out[] = '<b>Custom</b> minute bundle';
 		}
@@ -397,12 +402,20 @@ if ($bp_api_yearly) {
 		$bp_custom = empty($bp_row['hasPrice']) || !isset($bp_row['price']);
 		$bp_cost = isset($bp_row['features']['Cost Structure']) ? (array) $bp_row['features']['Cost Structure'] : array();
 		$bp_month_row = isset($bp_monthly_by_name[$bp_name]) ? $bp_monthly_by_name[$bp_name] : null;
+		$bp_month_cost = isset($bp_month_row['features']['Cost Structure']) ? (array) $bp_month_row['features']['Cost Structure'] : array();
+		$bp_year_minutes = bp_pricing_number(isset($bp_cost['Minutes Included']) ? $bp_cost['Minutes Included'] : null);
+		$bp_month_minutes = bp_pricing_number(isset($bp_month_cost['Minutes Included']) ? $bp_month_cost['Minutes Included'] : null);
+		if (null === $bp_month_minutes && null !== $bp_year_minutes) {
+			$bp_month_minutes = (int) round($bp_year_minutes / 12);
+		}
+		$bp_view_row = ('monthly' === $bp_default_view && $bp_month_row) ? $bp_month_row : $bp_row;
 
 		$bp_live_plans[] = array(
 			'name' => $bp_name,
 			'monthly' => $bp_custom ? null : (float) ($bp_month_row && isset($bp_month_row['price']) ? $bp_month_row['price'] : $bp_row['price']),
 			'yearly' => $bp_custom ? null : (float) $bp_row['price'],
-			'minutes' => bp_pricing_number(isset($bp_cost['Minutes Included']) ? $bp_cost['Minutes Included'] : null),
+			'minutes' => $bp_month_minutes,
+			'minutes_yearly' => $bp_year_minutes,
 			'concurrent' => bp_pricing_number(isset($bp_cost['Concurrent Calls']) ? $bp_cost['Concurrent Calls'] : null),
 			'popular' => !empty($bp_row['isRecommended']),
 			'description' => !empty($bp_row['description']) ? $bp_row['description'] : (isset($bp_fb['description']) ? $bp_fb['description'] : ''),
@@ -410,7 +423,10 @@ if ($bp_api_yearly) {
 			'cta' => $bp_custom ? 'Talk to sales' : 'Start 14-day free trial',
 			'cta_url' => $bp_custom ? $bp_contact_url : $bp_signup_url,
 			'foot' => $bp_custom ? $bp_foot_enterprise : $bp_foot_trial,
-			'features' => bp_pricing_feature_lines(isset($bp_row['features']) ? $bp_row['features'] : array()),
+			'features' => bp_pricing_feature_lines(
+				isset($bp_view_row['features']) ? $bp_view_row['features'] : array(),
+				'monthly' === $bp_default_view && $bp_month_row ? 'Monthly' : 'Yearly'
+			),
 		);
 	}
 
@@ -418,7 +434,7 @@ if ($bp_api_yearly) {
 	if (array_filter(array_column($bp_live_plans, 'yearly'))) {
 		$bp_plans = $bp_live_plans;
 	}
-	unset($bp_fallback_by_name, $bp_monthly_by_name, $bp_live_plans, $bp_row, $bp_name, $bp_fb, $bp_custom, $bp_cost, $bp_month_row);
+	unset($bp_fallback_by_name, $bp_monthly_by_name, $bp_live_plans, $bp_row, $bp_name, $bp_fb, $bp_custom, $bp_cost, $bp_month_row, $bp_month_cost, $bp_year_minutes, $bp_month_minutes, $bp_view_row);
 }
 
 /* Pay-as-you-go wallets, per currency. A currency the API misses keeps its fallback cards. */
@@ -656,7 +672,7 @@ $bp_faqs = array(
 	array(
 		'q' => 'How much does an AI voice agent cost?',
 		'a' => sprintf(
-			'Botphonic subscription plans start at %1$s per month on %10$s billed yearly, or %2$s billed monthly, which includes %3$s talk minutes and %4$s concurrent calls. %11$s is %5$s per month billed yearly, or %6$s billed monthly, and includes %7$s minutes and %8$s concurrent calls.%9$s Enterprise pricing is based on your minute volume, concurrency and compliance needs.',
+			'Botphonic subscription plans start at %1$s per month on %10$s billed yearly, or %2$s billed monthly, which includes %3$s talk minutes a month and %4$s concurrent calls. %11$s is %5$s per month billed yearly, or %6$s billed monthly, and includes %7$s talk minutes a month and %8$s concurrent calls.%9$s Enterprise pricing is based on your minute volume, concurrency and compliance needs.',
 			bp_pricing_money($bp_starter['yearly']),
 			bp_pricing_money($bp_starter['monthly']),
 			null === $bp_starter['minutes'] ? 'custom' : number_format($bp_starter['minutes']),
@@ -820,6 +836,7 @@ add_action(
 					/* Feature lines */
 					'talkMinutes' => 'talk minutes',
 					'perMonth' => 'per month',
+					'perYear' => 'per year',
 					'minuteBundle' => 'minute bundle',
 					'concurrentCalls' => 'concurrent calls',
 					'unlimitedAgents' => 'Unlimited AI agents, all 50+ languages',
@@ -1188,7 +1205,7 @@ get_header();
 										<span class="bpp-was"><?php echo esc_html(bp_pricing_money($bp_plan['monthly'])); ?></span>
 									<?php endif; ?>
 								</div>
-								<p class="bpp-rate"><b><?php echo esc_html($bp_plan['minutes']); ?> minutes</b> included &middot; billed <?php echo esc_html($bp_cycle); ?></p>
+								<p class="bpp-rate"><b><?php echo esc_html('monthly' === $bp_default_view ? $bp_plan['minutes'] : $bp_plan['minutes_yearly']); ?> minutes</b> included &middot; billed <?php echo esc_html($bp_cycle); ?></p>
 							<?php endif; ?>
 
 							<a class="bpp-btn <?php echo $bp_plan['popular'] ? 'bpp-btn--coral' : ($bp_is_custom ? 'bpp-btn--ghost' : 'bpp-btn--ink'); ?>" href="<?php echo esc_url($bp_plan['cta_url']); ?>" <?php echo $bp_is_custom ? '' : ' target="_blank" rel="noopener"'; ?>><?php echo esc_html($bp_plan['cta']); ?></a>
