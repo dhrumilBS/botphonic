@@ -4,17 +4,17 @@
 
 /* Match the front end's family so line lengths in the editor are honest. */
 body#tinymce.wp-editor {
-	font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-family: var(--site-font);
 	font-size: 15px;
 	line-height: 1.7;
-	color: #41505E;
+	color: var(--bpg-ink-2);
 }
 
 body#tinymce.wp-editor :is(h2, h3, h4, h5) {
 	font-family: inherit;
 	font-weight: 800;
 	line-height: 1.3;
-	color: #072032;
+	color: var(--primary);
 }
 
 /* Lead paragraph block */
@@ -28,7 +28,7 @@ body#tinymce .bpg-alt-profile__lead {
 body#tinymce h4.bpg-alt-profile__sub {
 	margin: 22px 0 10px;
 	font-size: 18px;
-	color: #072032;
+	color: var(--primary);
 }
 
 /* Styled bullet list */
@@ -52,26 +52,26 @@ body#tinymce ul.bpg-alt-profile__points>li::before {
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: #2563EB;
+	background: var(--accent);
 }
 
 /* "Best for" box */
 body#tinymce .bpg-alt-profile__bestfor {
 	margin: 20px 0;
 	padding: 16px 18px;
-	border: 1px solid rgba(11, 35, 56, 0.12);
-	border-radius: 14px;
-	background: #F4F8FD;
+	border: 1px solid rgba(var(--ink-rgb), 0.12);
+	border-radius: var(--r-14);
+	background: var(--bpg-tint);
 }
 
 /* Verdict box */
 body#tinymce .bpg-alt-profile__verdict {
 	margin: 20px 0;
 	padding: 16px 20px;
-	border: 1px solid rgba(11, 35, 56, 0.12);
-	border-left: 3px solid #2563EB;
+	border: 1px solid rgba(var(--ink-rgb), 0.12);
+	border-left: 3px solid var(--accent);
 	border-radius: 0 14px 14px 0;
-	background: #F4F8FD;
+	background: var(--bpg-tint);
 }
 
 body#tinymce :is(.bpg-alt-profile__bestfor, .bpg-alt-profile__verdict)> :first-child {
@@ -93,7 +93,7 @@ body#tinymce :is(.bpg-alt-profile__lead, .bpg-alt-profile__bestfor, .bpg-alt-pro
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: #8A98A6;
+	color: var(--text-muted);
 }
 
 body#tinymce .bpg-alt-profile__lead::after {

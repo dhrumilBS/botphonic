@@ -2,18 +2,18 @@
 	--bpl-ink: var(--primary, #072032);
 	--bpl-ink-2: #0f3a55;
 	--bpl-ink-3: #163f5c;
-	--bpl-coral: #ff845e;
-	--bpl-coral-dark: #e86a44;
+	--bpl-coral: var(--secondary);
+	--bpl-coral-dark: var(--bpg-coral-2);
 	--bpl-max: 1200px;
-	--bpl-coral-soft: rgba(255, 132, 94, 0.12);
-	--bpl-coral-line: rgba(255, 132, 94, 0.35);
-	--bpl-white: #fff;
-	--bpl-tint: #eef3f8;
-	--bpl-line: #d6dfe7;
-	--bpl-muted: #5b6b7a;
-	--bpl-muted-inv: #b9c7d3;
-	--bpl-ok: #1e9e6a;
-	--bpl-ok-inv: #7fe0b4;
+	--bpl-coral-soft: rgba(var(--secondary-rgb), 0.12);
+	--bpl-coral-line: rgba(var(--secondary-rgb), 0.35);
+	--bpl-white: var(--white);
+	--bpl-tint: var(--bpg-tint);
+	--bpl-line: var(--line);
+	--bpl-muted: var(--text-color);
+	--bpl-muted-inv: var(--muted-inv);
+	--bpl-ok: var(--success-2);
+	--bpl-ok-inv: var(--success-inv);
 	--bpl-font: var(--site-font);
 	--bpl-gutter: clamp(20px, 4vw, 48px);
 	--bpl-sec-pad: clamp(56px, 8vw, 90px);
@@ -49,7 +49,7 @@
 
 :is(.bpl, .bp, .bpp) :where(a) { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-:is(.bpl, .bp, .bpp) :where(a, button, summary):focus-visible { outline: 3px solid var(--bpl-coral); outline-offset: 3px; border-radius: 4px; }
+:is(.bpl, .bp, .bpp) :where(a, button, summary):focus-visible { outline: 3px solid var(--bpl-coral); outline-offset: 3px; border-radius: var(--r-4); }
 
 :is(.bpl, .bp, .bpp) :where(h1, h2, h3, h4) { margin: 0; font-weight: 800; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
 :is(.bpl, .bp, .bpp) :where(h1) { font-size: var(--bpl-t-3xl); }
@@ -197,7 +197,7 @@ pricing only: the home template's buttons inherit the 1.6 body value. */
 
 .bpl-sec--ink .bpl-btn--ghost,
 .bpp-sec--ink .bpp-btn--ghost,
-.bp .sec--ink .bp-btn--ghost { color: var(--bpl-white); border-color: rgba(255, 255, 255, 0.35); }
+.bp .sec--ink .bp-btn--ghost { color: var(--bpl-white); border-color: rgba(var(--white-rgb), 0.35); }
 
 .bpl-sec--ink .bpl-btn--ghost:hover,
 .bpl-sec--ink .bpl-btn--ghost:focus,
@@ -337,11 +337,11 @@ Third-party review scores. Identical on both landing pages today.
 }
 
 @media print {
-	.bpl-sec--ink { background: #fff !important; color: #000 !important; }
+	.bpl-sec--ink { background: var(--white) !important; color: var(--black) !important; }
 	.bpl-sec--ink h1,
 	.bpl-sec--ink h2,
 	.bpl-sec--ink h3,
-	.bpl-sec--ink h4 { color: #000 !important; }
+	.bpl-sec--ink h4 { color: var(--black) !important; }
 }
 
 @media only screen and (max-width:650px){

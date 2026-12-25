@@ -1166,7 +1166,12 @@ function botphonic_alt_mce_css($stylesheets)
 		return $stylesheets;
 	}
 
+	// The brand tokens first: alternatives-editor.css uses them.
 	$url = add_query_arg(
+		'ver',
+		botphonic_child_asset_ver('/assets/css/brand.css'),
+		get_stylesheet_directory_uri() . '/assets/css/brand.css'
+	) . ',' . add_query_arg(
 		'ver',
 		botphonic_child_asset_ver('/assets/css/alternatives-editor.css'),
 		get_stylesheet_directory_uri() . '/assets/css/alternatives-editor.css'

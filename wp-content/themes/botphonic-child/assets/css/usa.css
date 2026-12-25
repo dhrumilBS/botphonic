@@ -1,7 +1,7 @@
-.hero-section { background: radial-gradient(ellipse at 50% -10%, #ffffff 0%, transparent 85%), radial-gradient(circle at 100% 5%, #D6E7FF, transparent 0%), radial-gradient(circle at 10% 8%, #F9E4FE, transparent 11%), linear-gradient(#D6E7FF 0%, #f3f9fe 20%); }
+.hero-section { background: radial-gradient(ellipse at 50% -10%, var(--white) 0%, transparent 85%), radial-gradient(circle at 100% 5%, #D6E7FF, transparent 0%), radial-gradient(circle at 10% 8%, #F9E4FE, transparent 11%), linear-gradient(#D6E7FF 0%, var(--bpg-tint) 20%); }
 .badge-us { background: hsla(200, 100%, 61%, 0.063); padding: 6px 10px; border-radius: 50px; }
 .feature-card,
-.industry-card { background: white; border: 1px solid #eee; padding: 20px; border-radius: 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; }
+.industry-card { background: white; border: 1px solid var(--neutral-200); padding: 20px; border-radius: var(--bpg-r-md); box-shadow: 0 6px 24px rgba(var(--black-rgb), 0.05); transition: all 0.3s ease; }
 .feature-card p,
 .industry-card p { margin-bottom: 0; }
 .section-title { font-weight: 700; font-size: 2.2rem; }
@@ -25,10 +25,10 @@
 
 /* =============================== WHY AI SECTION ================================ */
 .feature-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.feature-card:hover { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); }
-.feature-card .icon { color: #7B5CFF; }
+.feature-card:hover { box-shadow: 0 20px 40px rgba(var(--black-rgb), 0.08); }
+.feature-card .icon { color: var(--violet-alt); }
 .feature-card .title { font-size: 20px; }
-.stats-box { text-align: center; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); }
+.stats-box { text-align: center; background: var(--white); padding: 20px; border-radius: var(--bpg-r-sm); box-shadow: 0 10px 25px rgba(var(--black-rgb), 0.05); }
 .stats-box p { margin-bottom: 0; }
 @media (max-width: 576px) {
 	.feature-card { padding: 20px; }
@@ -36,15 +36,15 @@
 
 /* =============================== INDUSTRY SECTION ================================ */
 .industry-card { height: 100%; transition: all 0.3s ease; }
-.industry-card .icon { color: #7B5CFF; }
+.industry-card .icon { color: var(--violet-alt); }
 .industry-card .title { font-size: 20px; }
 @media (max-width: 576px) { .industry-card { padding: 22px; } }
 
 /* =============================== FEATURE TABLE ================================ */
 .table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.feature-table { width: 100%; min-width: 990px; border-collapse: separate; border-spacing: 0; background: #ffffff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border-radius: 14px; overflow: hidden; }
-.feature-table th { background: linear-gradient(135deg, #5f2c82, #49a09d); color: #fff; padding: 18px; font-size: 18px; text-align: left; }
-.feature-table td { padding: 10px; border-bottom: 1px solid #f0f0f0; }
+.feature-table { width: 100%; min-width: 990px; border-collapse: separate; border-spacing: 0; background: var(--white); box-shadow: 0 10px 30px rgba(var(--black-rgb), 0.08); border-radius: var(--r-14); overflow: hidden; }
+.feature-table th { background: linear-gradient(135deg, #5f2c82, #49a09d); color: var(--white); padding: 18px; font-size: 18px; text-align: left; }
+.feature-table td { padding: 10px; border-bottom: 1px solid var(--neutral-200); }
 .feature-table tr:last-child td { border-bottom: none; }
 .feature-title { font-weight: 600; color: #222; font-size: 17px; margin-bottom: 6px; }
 @media (max-width: 768px) {
@@ -58,8 +58,8 @@
 .ab-content { width: 55%; }
 .ab-list { list-style: none; padding: 0; margin-top: 20px; }
 .ab-list li { position: relative; padding-left: 32px; margin-bottom: 18px; color: #4b5563; }
-.ab-list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 30px; background: linear-gradient(135deg, #6366f1, #22c55e); box-shadow: 0 6px 18px rgba(99, 102, 241, .35); }
-.ab-list li::after { content: "✔"; position: absolute; left: 5px; top: 3px; font-size: 14px; color: #fff; font-weight: 700; }
+.ab-list li::before { content: ""; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 30px; background: linear-gradient(135deg, var(--indigo-500), var(--green-500)); box-shadow: 0 6px 18px rgba(var(--indigo-500-rgb), .35); }
+.ab-list li::after { content: "✔"; position: absolute; left: 5px; top: 3px; font-size: 14px; color: var(--white); font-weight: 700; }
 @media(max-width:768px) {
 	.ab-wrap { flex-direction: column; }
 	.ab-left,

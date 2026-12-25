@@ -1,4 +1,3 @@
-@import url(https://fonts.googleapis.com/css?family=DM+Sans:100,200,300,regular,500,600,700,800);
 /* DELIBERATE MIRROR OF style.css's BRANDING TOKENS — DO NOT "DEDUPE".
    This file is enqueued through admin_enqueue_scripts (my_enqueue_admin() in
    inc/function-enqueue.php). style.css is enqueued through wp_enqueue_scripts,

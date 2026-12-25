@@ -2,7 +2,7 @@
  * Manrope v23 (variable, weights 200-800), self-hosted.
  * Same files and unicode ranges as Google Fonts, so the browser only
  * downloads the subsets a page uses. Files: ../fonts/manrope/
- * Loaded by botphonic_enqueue_global_fonts() (functions.php §2).
+ * Loaded by botphonic_enqueue_global_fonts() (inc/function-enqueue.php).
  */
 
 /* cyrillic-ext */

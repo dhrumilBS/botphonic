@@ -145,7 +145,7 @@ body.bpm-page :is(.grad-text,
 	.custom-gradient-text,
 	.custom-text-gradient,
 	.bg-text-gradient,
-	.bpcm-accent) { background: linear-gradient(110deg, var(--bpg-accent) 0%, var(--bpg-accent-2) 46%, var(--bpg-coral) 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; }
+	.bpcm-accent) { background: linear-gradient(110deg, var(--bpg-accent) 0%, var(--bpg-accent-2) 46%, var(--secondary) 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; }
 body.bpm-page :is(.hero-bg, .hero-grid, .custom-bubble, .bf-hero-bg) { opacity: 0.52; }/* Eyebrows and status badges. */
 body.bpm-page :is(.hero-badge,
 	.bf-badge,
@@ -182,7 +182,7 @@ body.bpm-page :is(a.theme-btn,
 	a.bf-btn,
 	button.bf-btn,
 	a.marketplace-btn,
-	button.templateModal) { border-color: var(--bpg-coral) !important; background: var(--bpg-coral) !important; box-shadow: 0 10px 22px -12px rgba(var(--secondary-rgb), 0.72) !important; color: var(--primary) !important; fill: var(--primary) !important; }
+	button.templateModal) { border-color: var(--secondary) !important; background: var(--secondary) !important; box-shadow: 0 10px 22px -12px rgba(var(--secondary-rgb), 0.72) !important; color: var(--primary) !important; fill: var(--primary) !important; }
 body.bpm-page :is(a.theme-btn,
 	button.theme-btn,
 	input.theme-btn,
@@ -336,7 +336,7 @@ body.bpm-page .signup-form-wrapper:not(.contact-v2) { width: 100%; max-width: 62
 body.bpm-page .signup-form-wrapper:not(.contact-v2) .form-field { display: flex; align-items: stretch; gap: 7px; }
 body.bpm-page .signup-form-wrapper:not(.contact-v2) .field-wrapper { flex: 1 1 240px; min-width: 0; margin: 0; }
 body.bpm-page .signup-form-wrapper:not(.contact-v2) input[type="email"] { border-color: transparent !important; box-shadow: none !important; }
-body.bpm-page .signup-form-wrapper:not(.contact-v2) input[type="submit"] { min-height: 50px; padding: 0 22px !important; border: 1px solid var(--bpg-coral) !important; border-radius: var(--bpg-pill) !important; background: var(--bpg-coral) !important; font-family: var(--btn-font); font-weight: 750 !important; color: var(--primary) !important; }
+body.bpm-page .signup-form-wrapper:not(.contact-v2) input[type="submit"] { min-height: 50px; padding: 0 22px !important; border: 1px solid var(--secondary) !important; border-radius: var(--bpg-pill) !important; background: var(--secondary) !important; font-family: var(--btn-font); font-weight: 750 !important; color: var(--primary) !important; }
 body.bpm-page--contact .contact-page-hero-form { padding: clamp(20px, 3vw, 32px) !important; border: 1px solid color-mix(in srgb, var(--white) 18%, transparent) !important; border-radius: var(--bpg-r-xl) !important; background: color-mix(in srgb, var(--white) 7%, transparent) !important; box-shadow: var(--bpg-shadow-lg); backdrop-filter: blur(14px); }
 body.bpm-page--contact .contact-page-hero-form .contact-v2 .w-form-field { border-color: color-mix(in srgb, var(--white) 22%, transparent) !important; background: color-mix(in srgb, var(--white) 8%, transparent) !important; color: var(--white) !important; }
 body.bpm-page--contact .contact-page-hero-form .form-submit-btn .theme-btn { width: 100%; }
