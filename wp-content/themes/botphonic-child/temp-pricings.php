@@ -784,12 +784,11 @@ add_filter('wpseo_twitter_description', function () use ($bp_social_desc) {
 add_action(
 	'wp_enqueue_scripts',
 	function () use ($bp_signup_url, $bp_contact_url, $bp_api_origin, $bp_default_view, $bp_default_currency, $bp_usd_inr_rate, $bp_addon_number, $bp_verify_charge, $bp_notes, $bp_plans, $bp_foot_trial, $bp_foot_enterprise, $bp_foot_wallet, $bp_matrix_skip, $bp_matrix_labels, $bp_matrix_order, $bp_matrix_absent) {
-		if (!wp_script_is('pricing', 'registered') && current_user_can('manage_options')) {
-			error_log('Botphonic: the "pricing" script handle is not registered. Check the priority of enqueue_child_theme_style() in inc/function-enqueue.php — this template must hook later than it.');
+		// pricing.css and pricing.js are enqueued in inc/function-enqueue.php.
+		// This hook only passes the page's plan data to the script.
+		if (!wp_script_is('pricing', 'enqueued') && current_user_can('manage_options')) {
+			error_log('Botphonic: the "pricing" script is not enqueued. See botphonic_enqueue_pricing_page() in inc/function-enqueue.php.');
 		}
-
-		wp_enqueue_style('pricing');
-		wp_enqueue_script('pricing');
 
 		$bp_descriptions = array();
 		$bp_inherit = array();

@@ -356,3 +356,131 @@ function botphonic_validate_fake_email($result, $tag)
 
 	return $result;
 }
+
+/* ---- Duplicate email guard (24 hours) ---- */
+function botphonic_dup_form_ids()
+{
+	return array(3104);
+}
+
+if (!function_exists('cf7_normalize_email')) {
+	function cf7_normalize_email($email_raw)
+	{
+		return strtolower(trim((string) $email_raw));
+	}
+}
+
+function botphonic_email_transient_key($email)
+{
+	return 'botphonic_dup_' . md5(cf7_normalize_email($email));
+}
+
+add_action('wpcf7_before_send_mail', function ($contact_form) {
+	$ids = botphonic_dup_form_ids();
+	if (!empty($ids) && !in_array((int) $contact_form->id(), $ids, true)) {
+		return;
+	}
+
+	if (!class_exists('WPCF7_Submission')) {
+		return;
+	}
+
+	$submission = WPCF7_Submission::get_instance();
+	if (!$submission) {
+		return;
+	}
+
+	$data = $submission->get_posted_data();
+	$email = (isset($data['your-email']) && is_string($data['your-email']))
+		? cf7_normalize_email($data['your-email'])
+		: '';
+
+	if ($email !== '' && is_email($email)) {
+		set_transient(botphonic_email_transient_key($email), 1, DAY_IN_SECONDS);
+	}
+});
+
+add_filter('wpcf7_validate_email*', 'botphonic_validate_duplicate_email', 25, 2);
+add_filter('wpcf7_validate_email', 'botphonic_validate_duplicate_email', 25, 2);
+
+function botphonic_validate_duplicate_email($result, $tag)
+{
+	global $botphonic_duplicate_email_flag;
+
+	if (!class_exists('WPCF7_ContactForm') || $tag->name !== 'your-email') {
+		return $result;
+	}
+
+	$ids = botphonic_dup_form_ids();
+	if (!empty($ids)) {
+		$form = WPCF7_ContactForm::get_current();
+		if (!$form || !in_array((int) $form->id(), $ids, true)) {
+			return $result;
+		}
+	}
+
+	$invalid = method_exists($result, 'get_invalid_fields') ? $result->get_invalid_fields() : array();
+	if (isset($invalid[$tag->name])) {
+		return $result;
+	}
+
+	$email = cf7_normalize_email(isset($_POST['your-email']) ? wp_unslash($_POST['your-email']) : '');
+	if ($email === '' || !is_email($email)) {
+		return $result;
+	}
+
+	if (get_transient(botphonic_email_transient_key($email)) || cf7_email_exists_last_24_hours($email)) {
+		$result->invalidate($tag, BOTPHONIC_DUP_MESSAGE);
+		$botphonic_duplicate_email_flag = true;
+	}
+
+	return $result;
+}
+
+if (!function_exists('cf7_email_exists_last_24_hours')) {
+	function cf7_email_exists_last_24_hours($email)
+	{
+		global $wpdb;
+		$table = $wpdb->prefix . 'cf7_data_entry';
+
+		if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
+			return false;
+		}
+
+		$email = cf7_normalize_email($email);
+		$since = date('Y-m-d H:i:s', current_time('timestamp') - DAY_IN_SECONDS);
+
+		$recent_ids = $wpdb->get_col($wpdb->prepare(
+			"SELECT data_id FROM {$table} WHERE name = 'submit_time' AND value >= %s",
+			$since
+		));
+
+		if (empty($recent_ids)) {
+			return false;
+		}
+
+		$placeholders = implode(',', array_fill(0, count($recent_ids), '%d'));
+		$emails = $wpdb->get_col($wpdb->prepare(
+			"SELECT value FROM {$table} WHERE name = 'your-email' AND data_id IN ($placeholders)",
+			$recent_ids
+		));
+
+		foreach ($emails as $stored) {
+			if (cf7_normalize_email($stored) === $email) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+}
+
+add_filter('wpcf7_feedback_response', function ($response, $result) {
+	global $botphonic_duplicate_email_flag;
+
+	if (($response['status'] ?? '') === 'validation_failed' && !empty($botphonic_duplicate_email_flag)) {
+		$response['message'] = BOTPHONIC_DUP_MESSAGE;
+	}
+
+	return $response;
+}, 10, 2);

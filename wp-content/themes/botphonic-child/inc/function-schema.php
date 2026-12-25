@@ -576,3 +576,38 @@ add_filter('wpseo_schema_graph', function ($graph, $context) {
 
 	return $graph;
 }, 20, 2);
+
+/**
+ * Ecommerce landing page: FAQPage built from the same list the page prints
+ * (botphonic_ecommerce_faq_items() in inc/function-pages.php).
+ */
+add_filter('wpseo_schema_graph', function ($graph, $context) {
+	if (!is_page_template('template-ecommerce-landing.php') || !function_exists('botphonic_ecommerce_faq_items')) {
+		return $graph;
+	}
+	if (botphonic_graph_has_type($graph, 'FAQPage')) {
+		return $graph;
+	}
+
+	$questions = array();
+	foreach (botphonic_ecommerce_faq_items() as $group) {
+		foreach ($group['items'] as $item) {
+			$questions[] = array(
+				'@type' => 'Question',
+				'name' => $item['q'],
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text' => $item['a'],
+				),
+			);
+		}
+	}
+
+	$graph[] = array(
+		'@type' => 'FAQPage',
+		'@id' => trailingslashit(get_permalink()) . '#faq',
+		'mainEntity' => $questions,
+	);
+
+	return $graph;
+}, 20, 2);

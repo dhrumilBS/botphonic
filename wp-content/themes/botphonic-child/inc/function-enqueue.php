@@ -166,8 +166,11 @@ function enqueue_child_theme_style()
 	wp_deregister_style('classic-theme-styles');
 	wp_deregister_style('global-styles');
 
+	// Brand tokens (colors, radii, shadows, fonts). Every theme stylesheet uses them.
+	wp_enqueue_style('botphonic-brand', get_stylesheet_directory_uri() . '/assets/css/brand.css', [], botphonic_child_asset_ver('/assets/css/brand.css'));
+
 	// Child theme stylesheet.
-	wp_enqueue_style('dtbwp_css_child', get_stylesheet_directory_uri() . '/style.css', [], botphonic_child_asset_ver('/style.css'));
+	wp_enqueue_style('dtbwp_css_child', get_stylesheet_directory_uri() . '/style.css', ['botphonic-brand'], botphonic_child_asset_ver('/style.css'));
 
 	// Shared landing design system.
 	wp_enqueue_style(BOTPHONIC_LANDING_STYLE, get_stylesheet_directory_uri() . '/assets/css/common-landing.css', [], botphonic_child_asset_ver('/assets/css/common-landing.css'));
@@ -390,4 +393,70 @@ function botphonic_enqueue_modern_template_assets()
 			break;
 	}
 	wp_enqueue_style(BOTPHONIC_MODERN_STYLE, get_stylesheet_directory_uri() . '/assets/css/template-modernization.css', [BOTPHONIC_LANDING_STYLE], botphonic_child_asset_ver('/assets/css/template-modernization.css'));
+}
+
+/* ---- Fonts (Manrope, self-hosted) ---- */
+function botphonic_font_ver()
+{
+	return botphonic_child_asset_ver('/assets/css/fonts.css');
+}
+
+function botphonic_enqueue_global_fonts()
+{
+	wp_enqueue_style(BOTPHONIC_FONT_HANDLE, BOTPHONIC_FONT_SRC, array(), botphonic_font_ver());
+}
+add_action('wp_enqueue_scripts', 'botphonic_enqueue_global_fonts');
+
+function botphonic_font_preload($resources)
+{
+	$resources[] = array(
+		'href' => get_stylesheet_directory_uri() . '/assets/fonts/manrope/manrope-latin.woff2',
+		'as' => 'font',
+		'type' => 'font/woff2',
+		'crossorigin' => 'anonymous',
+	);
+
+	return $resources;
+}
+add_filter('wp_preload_resources', 'botphonic_font_preload');
+
+function botphonic_enqueue_login_fonts()
+{
+	wp_enqueue_style(BOTPHONIC_FONT_HANDLE, BOTPHONIC_FONT_SRC, array(), botphonic_font_ver());
+	wp_add_inline_style(
+		BOTPHONIC_FONT_HANDLE,
+		'body.login, body.login input, body.login button, body.login label, body.login a { font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }'
+	);
+}
+add_action('login_enqueue_scripts', 'botphonic_enqueue_login_fonts');
+
+/* ---- Page templates that load their own assets ---- */
+
+/**
+ * Pricing page (temp-pricings.php). The files are registered in
+ * enqueue_child_theme_style(); the template adds the plan data (BP_PRICING)
+ * on the same priority, after this runs.
+ */
+add_action('wp_enqueue_scripts', 'botphonic_enqueue_pricing_page', 30);
+function botphonic_enqueue_pricing_page()
+{
+	if (!is_page_template('temp-pricings.php')) {
+		return;
+	}
+	wp_enqueue_style('pricing');
+	wp_enqueue_script('pricing');
+}
+
+/**
+ * Ecommerce landing page (template-ecommerce-landing.php).
+ * Priority 100 keeps its stylesheet after the theme's own.
+ */
+add_action('wp_enqueue_scripts', 'botphonic_enqueue_ecommerce_landing', 100);
+function botphonic_enqueue_ecommerce_landing()
+{
+	if (!is_page_template('template-ecommerce-landing.php')) {
+		return;
+	}
+	wp_enqueue_style('botphonic-ecommerce-landing', get_stylesheet_directory_uri() . '/assets/css/ecommerce-landing.css', array(), botphonic_child_asset_ver('/assets/css/ecommerce-landing.css'));
+	wp_enqueue_script('botphonic-ecommerce-landing', get_stylesheet_directory_uri() . '/assets/js/ecommerce-landing.js', array(), botphonic_child_asset_ver('/assets/js/ecommerce-landing.js'), true);
 }

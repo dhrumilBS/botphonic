@@ -8,7 +8,7 @@
  * Industries hubs (template-parts/hub-page.php, inc/function-hub-pages.php).
  *
  * Facts checked 18 Nov 2026 against the site: plans and trial terms
- * (temp-pricings.php, functions.php), integrations (page-integrations.php),
+ * (temp-pricings.php, inc/function-pages.php), integrations (page-integrations.php),
  * security (template-about.php) and each product page's own copy.
  *
  * @package Botphonic

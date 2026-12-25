@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * About Botphonic: who we are, why we exist, who leads us and why customers trust us.
- * FAQ content comes from botphonic_about_faq_items() in functions.php, which also feeds the schema.
+ * FAQ content comes from botphonic_about_faq_items() in inc/function-pages.php, which also feeds the schema.
  *
  * @package Botphonic
  */

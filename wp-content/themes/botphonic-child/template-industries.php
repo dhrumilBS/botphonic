@@ -11,7 +11,7 @@
  * inc/function-hub-pages.php).
  *
  * Facts checked 18 Nov 2026 against the site: each industry page's own copy,
- * compliance and customers (template-about.php, functions.php) and
+ * compliance and customers (template-about.php, inc/function-pages.php) and
  * integrations (page-integrations.php).
  *
  * @package Botphonic
