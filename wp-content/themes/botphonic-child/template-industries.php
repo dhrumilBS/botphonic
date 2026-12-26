@@ -10,9 +10,10 @@
  * Products and Solutions hubs (template-parts/hub-page.php,
  * inc/function-hub-pages.php).
  *
- * Facts checked 18 Nov 2026 against the site: each industry page's own copy,
- * compliance and customers (template-about.php, inc/function-pages.php) and
- * integrations (page-integrations.php).
+ * Facts checked 26 Dec 2026 against the site: each industry page's own copy,
+ * compliance and customers (template-about.php, inc/function-pages.php,
+ * including botphonic_ecommerce_faq_items()) and integrations
+ * (page-integrations.php).
  *
  * @package Botphonic
  */
@@ -30,7 +31,7 @@ $bphub_page = botphonic_hub_boot(
 		'hero' => array(
 			'kicker' => 'Industries',
 			'title' => 'AI voice agents built for the way your industry takes calls',
-			'lede' => 'Botphonic answers, books and follows up on calls for {count} industries, from clinics and dealerships to contact centers. Pick yours to see what the agent handles on a real call and which rules it works within.',
+			'lede' => 'Botphonic answers, books and follows up on calls for {count} industries, from clinics and dealerships to online stores and contact centers. Pick yours to see what the agent handles on a real call and which rules it works within.',
 			'proof' => array(
 				array(botphonic_customer_count(), 'businesses'),
 				array('50+', 'languages'),
@@ -61,6 +62,7 @@ $bphub_page = botphonic_hub_boot(
 			'bpo-customer-service' => array('group' => 'service', 'icon' => 'headset', 'line' => 'Absorb call peaks without adding seats.', 'tasks' => array('Handles routine inquiries', 'Routes complex calls', 'Qualifies leads')),
 			'home-services' => array('group' => 'service', 'icon' => 'wrench', 'line' => 'Book jobs while your crew is on site.', 'tasks' => array('Answers 24/7', 'Books jobs instantly', 'Routes to the right technician')),
 			'car-dealerships' => array('group' => 'sales', 'icon' => 'car', 'line' => 'Turn every inquiry into a showroom visit.', 'tasks' => array('Handles sales inquiries', 'Schedules test drives', 'Follows up with customers')),
+				'ecommerce' => array('group' => 'sales', 'icon' => 'cart', 'line' => 'Answer “Where’s my order?” and win back carts.', 'tasks' => array('Looks up order status', 'Calls abandoned carts', 'Asks buyers for feedback')),
 			'solar' => array('group' => 'sales', 'icon' => 'sun', 'line' => 'Qualify homeowners while interest is high.', 'tasks' => array('Qualifies leads', 'Schedules site visits', 'Calculates ROI on the call')),
 			'travel-and-hospitality' => array('group' => 'service', 'icon' => 'plane', 'line' => 'Guest calls answered in their language.', 'tasks' => array('Handles bookings', 'Manages cancellations', '50+ languages')),
 			'education' => array('group' => 'health', 'icon' => 'cap', 'line' => 'Take admin calls off your staff’s desks.', 'tasks' => array('Answers school calls', 'Counsels students', 'FERPA-ready')),
@@ -81,6 +83,7 @@ $bphub_page = botphonic_hub_boot(
 				array(array('finance'), 'Client calls, payment calls and fraud flags', 'PCI DSS payment capture, plus GLBA and SOX workflows'),
 				array(array('education'), 'Admissions, enrolment and school admin calls', 'FERPA-ready workflows'),
 				array(array('bpo-customer-service'), 'Routine inquiries, routing and lead qualification at volume', 'HIPAA and GDPR aligned call handling'),
+				array(array('ecommerce'), 'Order status questions, abandoned-cart calls and feedback calls', 'Consent-based outbound cart calls, with recordings and transcripts you can switch off'),
 				array(array('real-estate', 'solar', 'car-dealerships'), 'Lead follow-up, qualification and booked viewings, site visits or test drives', 'TCPA-compliant controls for outbound calls'),
 				array('Every industry', 'Inbound and outbound calls', 'GDPR-aligned data handling, SOC 2 Type II ready controls, encryption in transit and at rest'),
 			),
@@ -93,7 +96,7 @@ $bphub_page = botphonic_hub_boot(
 			'items' => array(
 				array('icon' => 'headset', 'title' => 'Answers every call', 'text' => 'Picks up on the first ring in under 300 ms, day or night, and takes several calls at once.'),
 				array('icon' => 'users', 'title' => 'Hands off to your team', 'text' => 'Urgent, complex or upset callers reach a person, with the context of the call so far.'),
-				array('icon' => 'briefcase', 'title' => 'Works in your tools', 'text' => 'Books into your calendar and updates HubSpot, Salesforce or Zoho CRM, or any system with a REST API.'),
+				array('icon' => 'briefcase', 'title' => 'Works in your tools', 'text' => 'Books into your calendar, looks up orders in Shopify or WooCommerce and updates HubSpot, Salesforce or Zoho CRM, or any system with a REST API.'),
 				array('icon' => 'globe', 'title' => 'Speaks your callers’ language', 'text' => '50+ languages and regional accents, switching mid-call when the caller does.'),
 			),
 		),
@@ -115,7 +118,7 @@ $bphub_page = botphonic_hub_boot(
 		'faqs' => array(
 			array(
 				'question' => 'Which industries use Botphonic AI voice agents?',
-				'answer' => 'More than ' . number_format_i18n(BOTPHONIC_CUSTOMER_COUNT) . ' businesses use Botphonic, including healthcare practices and hospitals, real estate teams, lenders, insurers, contact centers and agencies. Each card above links to a page that shows the calls the agent handles in that industry.',
+				'answer' => 'More than ' . number_format_i18n(BOTPHONIC_CUSTOMER_COUNT) . ' businesses use Botphonic, including healthcare practices and hospitals, real estate teams, lenders, insurers, online stores, contact centers and agencies. Each card above links to a page that shows the calls the agent handles in that industry.',
 			),
 			array(
 				'question' => 'Is Botphonic HIPAA compliant for healthcare calls?',
@@ -127,7 +130,7 @@ $bphub_page = botphonic_hub_boot(
 			),
 			array(
 				'question' => 'Does Botphonic work with the software my industry uses?',
-				'answer' => 'Botphonic connects to HubSpot, Salesforce and Zoho CRM, books meetings through Cal.com and Calendly, and runs on your Twilio, Telnyx, Plivo or Exotel numbers. Custom actions can call any system with a REST API, so the agent can look up or update records in industry software during the call.',
+				'answer' => 'Botphonic connects to HubSpot, Salesforce and Zoho CRM, looks up orders in Shopify and WooCommerce, books meetings through Cal.com and Calendly, and runs on your Twilio, Telnyx, Plivo or Exotel numbers. Custom actions can call any system with a REST API, so the agent can look up or update records in industry software during the call.',
 			),
 			array(
 				'question' => 'My industry isn’t listed. Can Botphonic still help?',
