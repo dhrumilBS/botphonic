@@ -120,7 +120,7 @@ $languages = [
 		<div class="text-center mb-5 mx-auto" style="max-width: 850px;">
 			<div class="section-label">Multilingual Support</div>
 			<h2 class="fw-bold display-6">Why Accent-Intelligent Multilingual AI Voice Platform for Global Enterprises</h2>
-			<p class="lead text-muted mt-3">Expand into global markets without rebuilding your whole voice systems. With 20 languages and natural accent recognition, Botphonic has built-for-scale infrastructure.</p>
+			<p class="lead text-muted mt-3">Expand into global markets without rebuilding your whole voice systems. With 50+ languages and natural accent recognition, Botphonic has built-for-scale infrastructure.</p>
 		</div>
 		 
 		<!-- Grid -->
