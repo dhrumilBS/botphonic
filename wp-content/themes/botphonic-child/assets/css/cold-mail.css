@@ -201,3 +201,7 @@
 	.bpcm-card,
 	.bpcm-bento__card { box-shadow: none; }
 }
+
+/* White Label Email page (temp-white-label-email.php), moved from its inline <style> block. */
+.feature-img { width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(var(--black-rgb), 0.08); }
+.info-card { background: var(--white); padding: 24px; border-radius: 16px; box-shadow: 0 12px 30px rgba(var(--black-rgb), 0.06); }

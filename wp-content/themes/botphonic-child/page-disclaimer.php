@@ -1,19 +1,5 @@
 <?php get_header(); ?>
-<?php wp_enqueue_style("jv"); ?>
 
-<style>
-	.section-padded{ --padd: 40px; }
-	@media screen and (max-width: 768){
-		.section-padded{ --padd: 30px; }
-	}
-	@media screen and (max-width: 440px){
-		.section-padded{ --padd: 25px; }
-	}
-
-	.custom-logo-link img{ max-width: 180px; height: auto; }
-	.disclamer-section { min-height: calc(100lvh - 73px - 69px); }
-	.text-justify { text-align: justify; }
-</style>
 
 <section class="border-bottom py-3 bg-light">
 	<div class="container">

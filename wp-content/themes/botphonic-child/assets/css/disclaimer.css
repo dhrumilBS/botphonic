@@ -1,0 +1,14 @@
+/* Disclaimer page (page-disclaimer.php).
+ * Moved from the inline <style> block in page-disclaimer.php. Enqueued from inc/function-enqueue.php. */
+
+.section-padded{ --padd: 40px; }
+@media screen and (max-width: 768px){
+	.section-padded{ --padd: 30px; }
+}
+@media screen and (max-width: 440px){
+	.section-padded{ --padd: 25px; }
+}
+
+.custom-logo-link img{ max-width: 180px; height: auto; }
+.disclamer-section { min-height: calc(100lvh - 73px - 69px); }
+.text-justify { text-align: justify; }

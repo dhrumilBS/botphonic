@@ -5,20 +5,6 @@
 
 get_header(); 
 ?>
-<style>
-	.thankyou-section { text-align: center; background: linear-gradient(336deg, #FF80000E 9%, #3770FF0D 88%); }
-	.thankyou-hero { background: #ffffff; border-radius: 16px; padding: 36px 16px; box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08); margin-bottom: 40px; }
-	.success-icon { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #ecfdf5; margin-bottom: 20px; }
-	.success-icon svg { stroke: #10b981; }
-	.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
-	.feature-card { background: #ffffff; border-radius: 14px; padding: 30px 22px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
-	.feature-image { background: var(--accent); display: inline-flex; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
-	.feature-image svg { stroke: #fff; }
-	.btn-wrap { margin-top: 40px; }
-	.thankyou-footer { margin-top: 60px; padding: 24px 0; border-top: 1px solid #e5e7eb; }
-	.thankyou-footer p { font-size: 14px; margin: 0; }
-	.thankyou-footer a { color: var(--accent); text-decoration: none; }
-</style>
 
 <section class="thankyou-section section-padded">
 	<div class="container">

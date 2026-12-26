@@ -1,22 +1,5 @@
 <?php get_header(); ?>
 
-<style>
-	body { background: linear-gradient(135deg, #f8fafc, #eef2f7); }
-	.page-header { text-align: center; margin-bottom: 40px; }
-	.search-box { padding: 20px 10px; position: sticky; top: 70px; z-index: 15; width: 100%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); margin-bottom: 40px; }
-	.search-box input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #e2e8f0; outline: none; max-width: 400px; margin: 0 auto; display: block; }
-	.search-box input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-	.pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
-	.glass-card { border-radius: 18px; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); transition: all 0.35s ease; display: flex; flex-direction: column; overflow: hidden; }
-	.glass-card:hover { transform: scale(1.02); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1); }
-	.glass-card-img img { width: 100%; height: 160px; object-fit: cover; }
-	.glass-body { padding: 18px; }
-	.badge-index { background: #dcfce7; color: #16a34a; }
-	.badge-noindex { background: #fee2e2; color: #dc2626; }
-	.meta-info { font-size: 13px; color: #64748b; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-	.meta-info code { padding: 2px 6px; background: #fcfcfc; border: 1px solid #c5d0dd; border-radius: 8px; font-family: var(--mono-font); }
-	.no-results { text-align: center; color: #64748b; }
-</style>
 
 <?php
 $args = array(

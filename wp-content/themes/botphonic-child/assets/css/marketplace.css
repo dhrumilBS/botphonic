@@ -42,7 +42,7 @@
 .industry-slider { overflow: hidden; width: 100%; }
 .industry-slider .row-rtl.slide-track { animation-direction: reverse; margin: 0; }
 .industry-slider .slide-track { animation: scroll 100s linear infinite; display: flex; gap: 24px; margin-bottom: 30px; width: 100%; }
-.industry-slider .slide-track .slide { background: var(--white); border: 1px solid #0002; border-radius: var(--bpg-r-sm); cursor: pointer; flex-shrink: 0; padding: 16px; transition: all 0.4s ease; width: 325px; }
+.industry-slider .slide-track .slide { background: var(--white); border: 1px solid rgba(var(--black-rgb), 0.133); border-radius: var(--bpg-r-sm); cursor: pointer; flex-shrink: 0; padding: 16px; transition: all 0.4s ease; width: 325px; }
 .industry-slider .slide-track .slide .icon-wrap { flex-shrink: 0; font-size: 32px; margin-bottom: 0; }
 .industry-slider .slide-track .slide h5 { font-size: 18px; margin: 0; }
 .industry-slider .slide-track .slide p { margin: 0; }

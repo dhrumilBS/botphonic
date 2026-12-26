@@ -1,10 +1,5 @@
 <?php /* Template Name: White Label Email */ ?>
 <?php get_header(); ?>
-<?php wp_enqueue_style('cold-mail', get_stylesheet_directory_uri() . '/assets/css/cold-mail.css', array(), '1.0'); ?>
-<style>
-	.feature-img { width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); }
-	.info-card { background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06); }
-</style>
 
 <!-- Hero Section -->
 <section class="hero-section section-padded">

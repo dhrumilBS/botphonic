@@ -234,9 +234,11 @@ function enqueue_child_theme_style()
 	wp_register_style('unified', get_stylesheet_directory_uri() . '/assets/css/unified.css', array(), botphonic_child_asset_ver('/assets/css/unified.css'));
 
 	// Cold Email page.
-	if (is_page_template('temp-cold-mail.php')) {
+	if (is_page_template('temp-cold-mail.php') || is_page_template('temp-white-label-email.php')) {
 		wp_enqueue_style('cold-mail', get_stylesheet_directory_uri() . '/assets/css/cold-mail.css', [BOTPHONIC_LANDING_STYLE], botphonic_child_asset_ver('/assets/css/cold-mail.css'));
-		wp_enqueue_script('cold-mail', get_stylesheet_directory_uri() . '/assets/js/cold-mail.js', [], botphonic_child_asset_ver('/assets/js/cold-mail.js'), true);
+		if (is_page_template('temp-cold-mail.php')) {
+			wp_enqueue_script('cold-mail', get_stylesheet_directory_uri() . '/assets/js/cold-mail.js', [], botphonic_child_asset_ver('/assets/js/cold-mail.js'), true);
+		}
 	}
 
 	if (is_page_template('temp-new-home-page.php')) {
@@ -459,4 +461,32 @@ function botphonic_enqueue_ecommerce_landing()
 	}
 	wp_enqueue_style('botphonic-ecommerce-landing', get_stylesheet_directory_uri() . '/assets/css/ecommerce-landing.css', array(), botphonic_child_asset_ver('/assets/css/ecommerce-landing.css'));
 	wp_enqueue_script('botphonic-ecommerce-landing', get_stylesheet_directory_uri() . '/assets/js/ecommerce-landing.js', array(), botphonic_child_asset_ver('/assets/js/ecommerce-landing.js'), true);
+}
+
+/* ---- Small page stylesheets (moved out of inline <style> blocks) ---- */
+// Priority 100 keeps them after the shared stylesheets, where the inline blocks used to sit.
+add_action('wp_enqueue_scripts', 'botphonic_enqueue_small_page_styles', 100);
+function botphonic_enqueue_small_page_styles()
+{
+	$sheets = array();
+	if (is_404() || (function_exists('botphonic_is_410_request') && botphonic_is_410_request())) {
+		$sheets[] = 'error-page';
+	}
+	if (is_page_template('temp-legal-page.php')) {
+		$sheets[] = 'legal';
+	}
+	if (is_page('disclaimer')) {
+		wp_enqueue_style('jv');
+		$sheets[] = 'disclaimer';
+	}
+	if (is_page_template('thank-you.php')) {
+		$sheets[] = 'thank-you';
+	}
+	if (is_page('nindex')) {
+		$sheets[] = 'nindex';
+	}
+	foreach ($sheets as $sheet) {
+		$path = '/assets/css/' . $sheet . '.css';
+		wp_enqueue_style('botphonic-' . $sheet, get_stylesheet_directory_uri() . $path, array(), botphonic_child_asset_ver($path));
+	}
 }

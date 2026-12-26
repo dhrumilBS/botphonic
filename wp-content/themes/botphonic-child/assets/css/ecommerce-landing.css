@@ -132,7 +132,7 @@
 	#bpe-page .bpe-wrap { padding-left:20px;padding-right:20px; }
 	#bpe-page .bpe-sec { padding-top:72px;padding-bottom:72px; }
 	#bpe-page .bpe-hero { padding-top:16px;gap:36px; }
-	#bpe-page .bpe-sticky { display:flex;position:sticky;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(4,19,31,.95);border-top:1px solid rgba(var(--white-rgb), .14); }
+	#bpe-page .bpe-sticky { display:flex;position:sticky;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(var(--navy-950-rgb), 0.95);border-top:1px solid rgba(var(--white-rgb), .14); }
 	#bpe-page .bpe-sticky .bpe-btn { width:100%; }
 }
 
